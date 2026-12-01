@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "equoria:block/umbralstone_slab"
+    },
+    "type=double": {
+      "model": "equoria:block/umbralstone"
+    },
+    "type=top": {
+      "model": "equoria:block/umbralstone_slab_top"
+    }
+  }
+}

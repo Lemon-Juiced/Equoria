@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "equoria:block/smooth_umbralstone",
+    "side": "equoria:block/smooth_umbralstone_slab_side"
+  }
+}

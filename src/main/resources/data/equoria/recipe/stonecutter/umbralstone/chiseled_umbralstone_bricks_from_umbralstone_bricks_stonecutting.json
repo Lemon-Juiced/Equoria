@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "equoria:umbralstone_bricks",
+  "result": {
+    "id": "equoria:chiseled_umbralstone_bricks"
+  }
+}

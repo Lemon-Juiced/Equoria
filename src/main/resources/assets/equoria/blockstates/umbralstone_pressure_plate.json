@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "equoria:block/umbralstone_pressure_plate"
+    },
+    "powered=true": {
+      "model": "equoria:block/umbralstone_pressure_plate_down"
+    }
+  }
+}

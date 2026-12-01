@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "equoria:umbralstone"
+  ],
+  "result": {
+    "id": "equoria:umbralstone_button"
+  }
+}

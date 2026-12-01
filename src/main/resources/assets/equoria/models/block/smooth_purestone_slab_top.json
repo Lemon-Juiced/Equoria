@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "equoria:block/smooth_purestone",
+    "side": "equoria:block/smooth_purestone_slab_side",
+    "top": "equoria:block/smooth_purestone"
+  }
+}

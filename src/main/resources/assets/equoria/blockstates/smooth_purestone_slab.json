@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "equoria:block/smooth_purestone_slab"
+    },
+    "type=double": {
+      "model": "equoria:block/smooth_purestone_slab_double"
+    },
+    "type=top": {
+      "model": "equoria:block/smooth_purestone_slab_top"
+    }
+  }
+}

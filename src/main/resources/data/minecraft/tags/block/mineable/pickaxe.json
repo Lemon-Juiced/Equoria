@@ -1,5 +1,33 @@
 {
   "values": [
-    "equoria:entropic_stone"
+    "equoria:entropic_stone",
+    "equoria:purestone",
+    "equoria:purestone_stairs",
+    "equoria:purestone_slab",
+    "equoria:purestone_bricks",
+    "equoria:purestone_brick_stairs",
+    "equoria:purestone_brick_slab",
+    "equoria:purestone_brick_wall",
+    "equoria:purestone_wall",
+    "equoria:smooth_purestone",
+    "equoria:smooth_purestone_slab",
+    "equoria:cracked_purestone_bricks",
+    "equoria:chiseled_purestone_bricks",
+    "equoria:purestone_button",
+    "equoria:purestone_pressure_plate",
+    "equoria:umbralstone",
+    "equoria:umbralstone_stairs",
+    "equoria:umbralstone_slab",
+    "equoria:umbralstone_bricks",
+    "equoria:umbralstone_brick_stairs",
+    "equoria:umbralstone_brick_slab",
+    "equoria:umbralstone_brick_wall",
+    "equoria:umbralstone_wall",
+    "equoria:smooth_umbralstone",
+    "equoria:smooth_umbralstone_slab",
+    "equoria:cracked_umbralstone_bricks",
+    "equoria:chiseled_umbralstone_bricks",
+    "equoria:umbralstone_button",
+    "equoria:umbralstone_pressure_plate"
   ]
 }

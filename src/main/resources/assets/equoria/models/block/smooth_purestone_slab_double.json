@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "equoria:block/smooth_purestone",
+    "side": "equoria:block/smooth_purestone_slab_side"
+  }
+}

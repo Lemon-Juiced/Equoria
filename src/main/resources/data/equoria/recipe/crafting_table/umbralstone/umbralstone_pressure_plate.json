@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "equoria:umbralstone"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "equoria:umbralstone_pressure_plate"
+  }
+}

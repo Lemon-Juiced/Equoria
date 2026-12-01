@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "equoria:purestone_bricks",
+  "result": {
+    "id": "equoria:purestone_brick_stairs"
+  }
+}

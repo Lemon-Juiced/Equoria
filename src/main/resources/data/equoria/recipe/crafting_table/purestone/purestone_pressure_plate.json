@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "equoria:purestone"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "equoria:purestone_pressure_plate"
+  }
+}
