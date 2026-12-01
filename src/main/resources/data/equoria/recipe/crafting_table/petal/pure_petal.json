@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "equoria:dawnbell"
+  ],
+  "result": {
+    "count": 2,
+    "id": "equoria:pure_petal"
+  }
+}

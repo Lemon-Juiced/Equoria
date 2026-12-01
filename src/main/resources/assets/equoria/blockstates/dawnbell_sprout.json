@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "equoria:block/dawnbell_sprout_stage0"
+    },
+    "age=1": {
+      "model": "equoria:block/dawnbell_sprout_stage1"
+    },
+    "age=2": {
+      "model": "equoria:block/dawnbell_sprout_stage2"
+    }
+  }
+}

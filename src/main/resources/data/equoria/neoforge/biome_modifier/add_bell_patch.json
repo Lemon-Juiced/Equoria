@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#equoria:has_bell_patch",
+  "features": "equoria:bell_patch",
+  "step": "vegetal_decoration"
+}
