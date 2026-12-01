@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.level.block.GlowLichenBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -75,7 +74,6 @@ public class EquoriaBlocks {
                     .strength(0.6F)
                     .randomTicks()
                     .sound(SoundType.GRASS)
-                    .lightLevel(state -> 5)
     );
 
     // Entropic Dirt
@@ -87,7 +85,6 @@ public class EquoriaBlocks {
                     .strength(0.5F)
                     .randomTicks()
                     .sound(SoundType.GRAVEL)
-                    .lightLevel(state -> 3)
     );
 
     // Entropic Stone (every kind of overworld stone becomes this)
@@ -100,7 +97,6 @@ public class EquoriaBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(1.5F, 6.0F)
                     .randomTicks()
-                    .lightLevel(state -> 3)
     );
 
     // Entropic Sand (sand and red sand become this)
@@ -113,7 +109,6 @@ public class EquoriaBlocks {
                     .strength(0.5F)
                     .randomTicks()
                     .sound(SoundType.SAND)
-                    .lightLevel(state -> 3)
     );
 
     // Entropic Gravel
@@ -126,7 +121,6 @@ public class EquoriaBlocks {
                     .strength(0.6F)
                     .randomTicks()
                     .sound(SoundType.GRAVEL)
-                    .lightLevel(state -> 3)
     );
 
     // Entropic Log
@@ -140,7 +134,6 @@ public class EquoriaBlocks {
                     .randomTicks()
                     .sound(SoundType.WOOD)
                     .ignitedByLava()
-                    .lightLevel(state -> 3)
     );
 
     // Entropic Leaves
@@ -158,7 +151,6 @@ public class EquoriaBlocks {
                     .ignitedByLava()
                     .pushReaction(PushReaction.POPPED)
                     .isRedstoneConductor((state, level, pos) -> false)
-                    .lightLevel(state -> 4)
     );
 
     // Entropic Shrub (what bushes, saplings and other small plants become)
@@ -174,7 +166,6 @@ public class EquoriaBlocks {
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .ignitedByLava()
                     .pushReaction(PushReaction.POPPED)
-                    .lightLevel(state -> 5)
     );
 
     // Entropic Flower (what flowers become)
@@ -203,7 +194,6 @@ public class EquoriaBlocks {
                     .strength(0.2F)
                     .randomTicks()
                     .sound(SoundType.GLOW_LICHEN)
-                    .lightLevel(GlowLichenBlock.emission(7))
                     .emissiveRendering(state -> true)
                     .ignitedByLava()
                     .pushReaction(PushReaction.POPPED)
@@ -219,7 +209,6 @@ public class EquoriaBlocks {
                     .strength(0.6F)
                     .randomTicks()
                     .sound(SoundType.GRAVEL)
-                    .lightLevel(state -> 3)
     );
 
     // Entropic Reeds (what sugar cane becomes)
@@ -232,7 +221,6 @@ public class EquoriaBlocks {
                     .instabreak()
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.POPPED)
-                    .lightLevel(state -> 4)
     );
 
     // Entropic Cactus (what cactus becomes)
@@ -244,7 +232,6 @@ public class EquoriaBlocks {
                     .strength(0.4F)
                     .sound(SoundType.WOOL)
                     .pushReaction(PushReaction.POPPED)
-                    .lightLevel(state -> 3)
     );
 
     // Entropic Fungus (what small mushrooms become)
@@ -257,7 +244,6 @@ public class EquoriaBlocks {
                     .instabreak()
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.POPPED)
-                    .lightLevel(state -> 5)
                     .emissiveRendering(state -> true)
     );
 
@@ -265,12 +251,12 @@ public class EquoriaBlocks {
     public static final DeferredBlock<EntropicHugeFungusBlock> ENTROPIC_FUNGUS_BLOCK = BLOCKS.registerBlock(
             "entropic_fungus_block",
             EntropicHugeFungusBlock::new,
-            () -> hugeFungusProperties().mapColor(MapColor.COLOR_LIGHT_BLUE).lightLevel(state -> 4)
+            () -> hugeFungusProperties().mapColor(MapColor.COLOR_LIGHT_BLUE)
     );
     public static final DeferredBlock<EntropicHugeFungusBlock> ENTROPIC_FUNGUS_STEM = BLOCKS.registerBlock(
             "entropic_fungus_stem",
             EntropicHugeFungusBlock::new,
-            () -> hugeFungusProperties().mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 3)
+            () -> hugeFungusProperties().mapColor(MapColor.COLOR_PURPLE)
     );
 
     // Rift Weed (what seagrass and kelp become)
@@ -284,7 +270,6 @@ public class EquoriaBlocks {
                     .instabreak()
                     .sound(SoundType.WET_GRASS)
                     .pushReaction(PushReaction.POPPED)
-                    .lightLevel(state -> 6)
                     .emissiveRendering(state -> true)
     );
 
@@ -298,7 +283,6 @@ public class EquoriaBlocks {
                     .instabreak()
                     .sound(SoundType.WET_GRASS)
                     .pushReaction(PushReaction.POPPED)
-                    .lightLevel(state -> 5)
                     .emissiveRendering(state -> true)
     );
 
@@ -313,7 +297,6 @@ public class EquoriaBlocks {
                     .strength(1.5F, 6.0F)
                     .randomTicks()
                     .sound(SoundType.CORAL_BLOCK)
-                    .lightLevel(state -> 3)
     );
 
     // Block of Entropic Gem and Block of Entropic Ingot (what Blocks of Diamond and Gold become; they glow but don't spread)
