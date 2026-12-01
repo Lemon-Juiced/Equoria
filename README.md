@@ -1,6 +1,10 @@
 # Equoria
 ***Magical nature, corruption and restoration for Minecraft 26.3+***
 
+## Requirements
+- [NeoForge](https://neoforged.net/) for Minecraft 26.3+
+- [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) 17.0.2+ (required, used for worn items like the Duskpearl Charm)
+
 ## Overview
 - **Entropy** is a corrupting force that spreads through the world
 - It twists and reshapes the land and the life it touches instead of just destroying them

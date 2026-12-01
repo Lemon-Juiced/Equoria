@@ -12,6 +12,7 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import site.scalarstudios.equoria.block.EquoriaBlockEntities;
 import site.scalarstudios.equoria.block.EquoriaBlocks;
+import site.scalarstudios.equoria.compat.curios.CuriosCompat;
 import site.scalarstudios.equoria.entropy.EntropyMemory;
 import site.scalarstudios.equoria.item.EquoriaCreativeTabs;
 import site.scalarstudios.equoria.item.EquoriaItems;
@@ -56,5 +57,8 @@ public class Equoria {
         });
     }
 
-    private void commonSetup(FMLCommonSetupEvent event) {}
+    private void commonSetup(FMLCommonSetupEvent event) {
+        // Let the Duskpearl Charm be worn in a Curios charm slot
+        event.enqueueWork(CuriosCompat::register);
+    }
 }

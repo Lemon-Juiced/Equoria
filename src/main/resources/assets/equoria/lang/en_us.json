@@ -95,15 +95,15 @@
   "jei.equoria.cauldron.tier_2": "Purestone or Umbralstone Cauldron",
 
   "item.equoria.duskpearl_charm": "Duskpearl Charm",
-  "item.equoria.duskpearl_charm.on": "The Duskpearl Charm stirs",
-  "item.equoria.duskpearl_charm.off": "The Duskpearl Charm goes quiet",
-  "item.equoria.duskpearl_charm.tooltip.on": "Pulling nearby items to you, Right Click to turn off",
-  "item.equoria.duskpearl_charm.tooltip.off": "Right Click to pull nearby items to you",
+  "item.equoria.duskpearl_charm.tooltip": "Pulls nearby items to you while worn in a charm slot",
   "item.equoria.dawn_censer": "Dawn Censer",
   "item.equoria.dawn_censer.tooltip": "Hold Right Click toward plants to make them grow faster",
 
   "item.equoria.blinkpetal": "Blinkpetal",
-  "item.equoria.blinkpetal.tooltip": "Right Click to blink up to 8 blocks where you look",
+  "item.equoria.blinkpetal.tooltip": "Right Click to blink up to %s blocks where you look",
+  "item.equoria.greater_blinkpetal": "Greater Blinkpetal",
+  "item.equoria.petalstride_sash": "Petalstride Sash",
+  "item.equoria.petalstride_sash.tooltip": "Walk faster and step up full blocks while worn in a belt slot, except while sneaking",
 
   "item.equoria.wayroot": "Wayroot",
   "item.equoria.wayroot.bound": "The Wayroot takes root at %s, %s, %s",

@@ -74,6 +74,9 @@ configurations {
 }
 
 dependencies {
+    // Required Dependencies
+    implementation "curse.maven:curios-309927:9822276" // Curios
+
     // QoL For Testing
     implementation "curse.maven:jade-324717:9042207" // Jade
     implementation "curse.maven:jei-238222:9789983" // JEI

@@ -23,3 +23,10 @@ description='''Contain the spread of Entropy with magical plants, restore corrup
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="curios"
+    type="required"
+    versionRange="[17.0.2,)"
+    ordering="NONE"
+    side="BOTH"

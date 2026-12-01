@@ -22,17 +22,21 @@ import net.minecraft.world.phys.Vec3;
 import java.util.function.Consumer;
 
 /**
- * A petal that blinks its holder up to 8 blocks toward where they're looking. It stops short of walls and backs up
+ * A petal that blinks its holder toward where they're looking, up to 8 blocks for the Blinkpetal and 16 for the
+ * Greater Blinkpetal. It stops short of walls and backs up
  * until there's room to stand, so the player never ends up inside a block.
  */
 public class BlinkpetalItem extends Item {
-    private static final double RANGE = 8.0;
     private static final int COOLDOWN_TICKS = 60;
     // How far back to step each time the landing spot is blocked
     private static final double STEP_BACK = 0.25;
 
-    public BlinkpetalItem(Item.Properties properties) {
+    // How far it can blink, in blocks
+    private final double range;
+
+    public BlinkpetalItem(Item.Properties properties, double range) {
         super(properties);
+        this.range = range;
     }
 
     @Override
@@ -55,18 +59,18 @@ public class BlinkpetalItem extends Item {
     }
 
     /**
-     * Finds where to blink to: as far toward where the player is looking as it can go, up to 8 blocks, where the
+     * Finds where to blink to: as far toward where the player is looking as it can go, up to its range, where the
      * player fits
      *
      * @param level  the level
      * @param player the player
      * @return where the player's feet should go, or null if there's nowhere to go
      */
-    private static Vec3 findDestination(ServerLevel level, Player player) {
+    private Vec3 findDestination(ServerLevel level, Player player) {
         Vec3 eye = player.getEyePosition();
         Vec3 look = player.getLookAngle();
-        BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(RANGE)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-        double distance = hit.getType() == HitResult.Type.MISS ? RANGE : hit.getLocation().distanceTo(eye) - 0.5;
+        BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(range)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        double distance = hit.getType() == HitResult.Type.MISS ? range : hit.getLocation().distanceTo(eye) - 0.5;
         Vec3 feetOffset = player.position().subtract(eye);
 
         for (; distance > 1.0; distance -= STEP_BACK) {
@@ -91,6 +95,6 @@ public class BlinkpetalItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
-        builder.accept(Component.translatable("item.equoria.blinkpetal.tooltip").withStyle(ChatFormatting.GRAY));
+        builder.accept(Component.translatable("item.equoria.blinkpetal.tooltip", (int) range).withStyle(ChatFormatting.GRAY));
     }
 }

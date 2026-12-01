@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:leather",
+    "P": "equoria:pure_petal",
+    "S": "minecraft:sugar",
+    "F": "minecraft:feather"
+  },
+  "pattern": [
+    "PLP",
+    "L L",
+    "SFS"
+  ],
+  "result": {
+    "id": "equoria:petalstride_sash"
+  }
+}
