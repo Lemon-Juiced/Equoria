@@ -18,16 +18,24 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.CactusBlock;
+import net.minecraft.world.level.block.ChorusFlowerBlock;
+import net.minecraft.world.level.block.SugarCaneBlock;
+import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import site.scalarstudios.equoria.entropy.EquoriaTags;
 
 import java.util.function.Consumer;
 
 /**
- * A censer that works like a watering can: while Right Click is held, crops, saplings, sprouts and other growing
- * plants within 2 blocks of the block it's pointed at grow much faster. It doesn't use anything up.
+ * A censer that works like a watering can: while Right Click is held, plants within 2 blocks of the block it's pointed
+ * at grow much faster. That's anything that grows over time (crops, saplings, sugar cane, cactus, cocoa, vines and so
+ * on), but not grass, moss or nylium, which would only spread, or anything Entropic. It doesn't use anything up.
  */
 public class DawnCenserItem extends Item {
     private static final int RADIUS = 2;
@@ -68,8 +76,7 @@ public class DawnCenserItem extends Item {
         BlockPos center = hit.getBlockPos();
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, -1, -RADIUS), center.offset(RADIUS, 1, RADIUS))) {
             BlockState state = serverLevel.getBlockState(pos);
-            if (state.isRandomlyTicking() && state.getBlock() instanceof BonemealableBlock plant
-                    && plant.getType() == BonemealableBlock.Type.GROWER && serverLevel.getRandom().nextInt(GROWTH_CHANCE) == 0) {
+            if (canGrow(state) && serverLevel.getRandom().nextInt(GROWTH_CHANCE) == 0) {
                 state.randomTick(serverLevel, pos.immutable(), serverLevel.getRandom());
             }
         }
@@ -85,6 +92,26 @@ public class DawnCenserItem extends Item {
         if (elapsed % 30 == 0) {
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 1.5F);
         }
+    }
+
+    /**
+     * Checks whether the censer can make a block grow
+     *
+     * @param state the block
+     * @return true if it's a plant that grows over time, and isn't grass, moss, nylium or Entropic
+     */
+    private static boolean canGrow(BlockState state) {
+        if (!state.isRandomlyTicking() || state.is(EquoriaTags.ENTROPIC)) {
+            return false;
+        }
+        Block block = state.getBlock();
+        // Grass, moss and nylium spread onto their neighbors instead of growing
+        if (block instanceof BonemealableBlock plant) {
+            return plant.getType() == BonemealableBlock.Type.GROWER;
+        }
+        // Plants that grow on their own but can't be bone mealed
+        return block instanceof VegetationBlock || block instanceof SugarCaneBlock || block instanceof CactusBlock
+                || block instanceof ChorusFlowerBlock || block instanceof VineBlock;
     }
 
     @Override
