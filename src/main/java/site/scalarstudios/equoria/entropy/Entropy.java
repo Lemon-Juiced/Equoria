@@ -2,16 +2,20 @@ package site.scalarstudios.equoria.entropy;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import site.scalarstudios.equoria.EquoriaConfig;
 import site.scalarstudios.equoria.block.entropic.EntropicTendrilsBlock;
 import site.scalarstudios.equoria.block.EquoriaBlocks;
+import site.scalarstudios.equoria.block.flower.WardbloomBlockEntity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,6 +52,31 @@ public class Entropy {
             Map.entry(EquoriaTags.CORRUPTS_TO_INGOT_BLOCK, EquoriaBlocks.ENTROPIC_INGOT_BLOCK)
     );
 
+    // What each Entropic block turns back into when cured, if it doesn't remember what it was (see EntropyMemory). A
+    // block mapped to null (like the Tendrils) is removed instead. Blocks of Entropic Gem and Ingot aren't cured.
+    private static final Map<Supplier<? extends Block>, Supplier<Block>> CURES = Map.ofEntries(
+            Map.entry(EquoriaBlocks.ENTROPIC_BLOOM, () -> null),
+            Map.entry(EquoriaBlocks.ENTROPIC_GRASS_BLOCK, () -> Blocks.GRASS_BLOCK),
+            Map.entry(EquoriaBlocks.ENTROPIC_DIRT, () -> Blocks.DIRT),
+            Map.entry(EquoriaBlocks.ENTROPIC_STONE, () -> Blocks.STONE),
+            Map.entry(EquoriaBlocks.ENTROPIC_SAND, () -> Blocks.SAND),
+            Map.entry(EquoriaBlocks.ENTROPIC_GRAVEL, () -> Blocks.GRAVEL),
+            Map.entry(EquoriaBlocks.ENTROPIC_LOG, () -> Blocks.OAK_LOG),
+            Map.entry(EquoriaBlocks.ENTROPIC_LEAVES, () -> Blocks.OAK_LEAVES),
+            Map.entry(EquoriaBlocks.ENTROPIC_SHRUB, () -> Blocks.SHORT_GRASS),
+            Map.entry(EquoriaBlocks.ENTROPIC_FLOWER, () -> Blocks.POPPY),
+            Map.entry(EquoriaBlocks.ENTROPIC_TENDRILS, () -> null),
+            Map.entry(EquoriaBlocks.TWISTED_OOZE, () -> Blocks.CLAY),
+            Map.entry(EquoriaBlocks.ENTROPIC_REEDS, () -> Blocks.SUGAR_CANE),
+            Map.entry(EquoriaBlocks.ENTROPIC_CACTUS, () -> Blocks.CACTUS),
+            Map.entry(EquoriaBlocks.ENTROPIC_FUNGUS, () -> Blocks.BROWN_MUSHROOM),
+            Map.entry(EquoriaBlocks.ENTROPIC_FUNGUS_BLOCK, () -> Blocks.RED_MUSHROOM_BLOCK),
+            Map.entry(EquoriaBlocks.ENTROPIC_FUNGUS_STEM, () -> Blocks.MUSHROOM_STEM),
+            Map.entry(EquoriaBlocks.RIFT_WEED, () -> Blocks.SEAGRASS),
+            Map.entry(EquoriaBlocks.ENTROPIC_CORAL, () -> Blocks.TUBE_CORAL),
+            Map.entry(EquoriaBlocks.ENTROPIC_CORAL_BLOCK, () -> Blocks.TUBE_CORAL_BLOCK)
+    );
+
     /**
      * Gets the Entropic version of a block, keeping any block state properties both blocks share (a log's axis, a
      * leaf's distance, waterlogging and so on)
@@ -56,7 +85,7 @@ public class Entropy {
      * @return the corrupted block, or empty if Entropy can't corrupt it
      */
     public static Optional<BlockState> corrupt(BlockState state) {
-        if (state.is(EquoriaTags.ENTROPIC)) {
+        if (state.is(EquoriaTags.ENTROPIC) || state.is(EquoriaTags.ENTROPY_IMMUNE)) {
             return Optional.empty();
         }
         for (Map.Entry<TagKey<Block>, Supplier<? extends Block>> conversion : CONVERSIONS) {
@@ -94,7 +123,7 @@ public class Entropy {
     /**
      * Spreads Entropy from a block to one random block next to it (including diagonally). If that block can be
      * corrupted it is, and if it's air or water that Entropy can't reach any other way (none of the blocks touching it
-     * can be corrupted), Entropic Tendrils grow there instead.
+     * can be corrupted), Entropic Tendrils grow there instead. Nothing spreads into or within a chunk with a Wardbloom.
      *
      * @param level  the level
      * @param pos    the position of the block spreading Entropy
@@ -102,7 +131,7 @@ public class Entropy {
      */
     public static void spread(ServerLevel level, BlockPos pos, RandomSource random) {
         BlockPos target = pos.offset(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1);
-        if (target.equals(pos) || !level.isLoaded(target)) {
+        if (target.equals(pos) || !level.isLoaded(target) || isWarded(level, pos) || isWarded(level, target)) {
             return;
         }
         if (tryCorrupt(level, target)) {
@@ -124,7 +153,7 @@ public class Entropy {
      */
     public static boolean tryCorrupt(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        if (!canCorrupt(state)) {
+        if (!canCorrupt(state) || isWarded(level, pos)) {
             return false;
         }
         if (!state.is(EquoriaTags.CORRUPTS_AS_COLUMN)) {
@@ -174,6 +203,7 @@ public class Entropy {
     private static void corruptAt(ServerLevel level, BlockPos pos, BlockState state, int flags) {
         BlockState corrupted = corrupt(state).orElseThrow();
         if (corrupted.canSurvive(level, pos)) {
+            EntropyMemory.remember(level, pos, state, corrupted.getBlock());
             level.setBlock(pos, corrupted, flags);
         } else {
             level.setBlock(pos, level.getFluidState(pos).createLegacyBlock(), flags);
@@ -188,6 +218,57 @@ public class Entropy {
      */
     private static boolean isColumnPart(BlockState state) {
         return state.is(EquoriaTags.CORRUPTS_AS_COLUMN) && canCorrupt(state);
+    }
+
+    /**
+     * Checks whether a block is in a chunk with a Wardbloom, which Entropy can't spread into or within
+     *
+     * @param level the level
+     * @param pos   the block's position
+     * @return true if the block's chunk has a Wardbloom
+     */
+    public static boolean isWarded(Level level, BlockPos pos) {
+        return level.isLoaded(pos) && level.getChunkAt(pos).getBlockEntities().values().stream()
+                .anyMatch(blockEntity -> blockEntity instanceof WardbloomBlockEntity);
+    }
+
+    /**
+     * Cures an Entropic block. It turns back into what it was before Entropy corrupted it if it remembers (it was never
+     * broken), or otherwise into a default block, such as stone for Entropic Stone and oak logs for Entropic Logs.
+     *
+     * @param level the level
+     * @param pos   the block's position
+     * @return true if the block was cured
+     */
+    public static boolean cure(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(EquoriaTags.ENTROPIC)) {
+            return false;
+        }
+        Map.Entry<Supplier<? extends Block>, Supplier<Block>> cure = CURES.entrySet().stream()
+                .filter(entry -> state.is(entry.getKey().get()))
+                .findFirst()
+                .orElse(null);
+        if (cure == null) {
+            return false;
+        }
+
+        EntropyMemory.Memory memory = EntropyMemory.recall(level, pos);
+        Block fallback = cure.getValue().get();
+        BlockState cured;
+        if (memory != null && state.is(memory.corrupted())) {
+            cured = memory.original();
+        } else if (fallback != null) {
+            cured = fallback.defaultBlockState();
+            for (Property<?> property : state.getProperties()) {
+                cured = copyProperty(state, cured, property);
+            }
+        } else {
+            cured = level.getFluidState(pos).createLegacyBlock();
+        }
+        level.setBlock(pos, cured, Block.UPDATE_ALL);
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.0);
+        return true;
     }
 
     /**

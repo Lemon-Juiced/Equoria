@@ -66,6 +66,9 @@ public class EntropicTendrilsBlock extends MultifaceBlock {
      * @return true if a tendril grew
      */
     public static boolean grow(ServerLevel level, BlockPos pos, int reach, RandomSource random) {
+        if (Entropy.isWarded(level, pos)) {
+            return false;
+        }
         EntropicTendrilsBlock tendrils = EquoriaBlocks.ENTROPIC_TENDRILS.get();
         BlockState existing = level.getBlockState(pos);
         boolean isTendril = existing.is(tendrils);

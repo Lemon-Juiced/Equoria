@@ -37,6 +37,10 @@
   "block.equoria.potted_dawnbell": "Potted Dawnbell",
   "block.equoria.potted_duskbell": "Potted Duskbell",
   "block.equoria.potted_entropic_flower": "Potted Entropic Flower",
+  "block.equoria.wardbloom": "Wardbloom",
+  "block.equoria.mendbloom": "Mendbloom",
+  "block.equoria.potted_wardbloom": "Potted Wardbloom",
+  "block.equoria.potted_mendbloom": "Potted Mendbloom",
   "block.equoria.dawnbell_sprout": "Dawnbell Sprout",
   "block.equoria.duskbell_sprout": "Duskbell Sprout",
   "block.equoria.entropic_flower_sprout": "Entropic Flower Sprout",
@@ -89,6 +93,17 @@
   "jei.equoria.cauldron.water": "Fill the cauldron with water first",
   "jei.equoria.cauldron.tier_1": "Any cauldron",
   "jei.equoria.cauldron.tier_2": "Purestone or Umbralstone Cauldron",
+
+  "item.equoria.duskpearl_charm": "Duskpearl Charm",
+  "item.equoria.duskpearl_charm.on": "The Duskpearl Charm stirs",
+  "item.equoria.duskpearl_charm.off": "The Duskpearl Charm goes quiet",
+  "item.equoria.duskpearl_charm.tooltip.on": "Pulling nearby items to you, Right Click to turn off",
+  "item.equoria.duskpearl_charm.tooltip.off": "Right Click to pull nearby items to you",
+  "item.equoria.dawn_censer": "Dawn Censer",
+  "item.equoria.dawn_censer.tooltip": "Hold Right Click toward plants to make them grow faster",
+
+  "item.equoria.blinkpetal": "Blinkpetal",
+  "item.equoria.blinkpetal.tooltip": "Right Click to blink up to 8 blocks where you look",
 
   "item.equoria.wayroot": "Wayroot",
   "item.equoria.wayroot.bound": "The Wayroot takes root at %s, %s, %s",

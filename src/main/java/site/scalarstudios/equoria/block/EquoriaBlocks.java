@@ -37,7 +37,9 @@ import site.scalarstudios.equoria.block.entropic.EntropicReedsBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicShrubBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicTendrilsBlock;
 import site.scalarstudios.equoria.block.entropic.RiftWeedBlock;
+import site.scalarstudios.equoria.block.flower.MendbloomBlock;
 import site.scalarstudios.equoria.block.flower.PetalSproutBlock;
+import site.scalarstudios.equoria.block.flower.WardbloomBlock;
 import site.scalarstudios.equoria.block.stone.StoneSet;
 
 public class EquoriaBlocks {
@@ -359,6 +361,18 @@ public class EquoriaBlocks {
             EquoriaBlocks::flowerProperties
     );
 
+    // Wardbloom (stops Entropy spreading into or within its chunk) and Mendbloom (cures its chunk)
+    public static final DeferredBlock<WardbloomBlock> WARDBLOOM = BLOCKS.registerBlock(
+            "wardbloom",
+            WardbloomBlock::new,
+            () -> flowerProperties().lightLevel(state -> 4)
+    );
+    public static final DeferredBlock<MendbloomBlock> MENDBLOOM = BLOCKS.registerBlock(
+            "mendbloom",
+            MendbloomBlock::new,
+            () -> flowerProperties().lightLevel(state -> 4)
+    );
+
     // Petal Sprouts (planted from petals, they grow into copies of their flower)
     public static final DeferredBlock<PetalSproutBlock> DAWNBELL_SPROUT = BLOCKS.registerBlock(
             "dawnbell_sprout",
@@ -381,6 +395,16 @@ public class EquoriaBlocks {
             "potted_entropic_flower",
             properties -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ENTROPIC_FLOWER, properties),
             () -> flowerPotProperties().lightLevel(state -> 7).emissiveRendering(state -> true)
+    );
+    public static final DeferredBlock<FlowerPotBlock> POTTED_WARDBLOOM = BLOCKS.registerBlock(
+            "potted_wardbloom",
+            properties -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, WARDBLOOM, properties),
+            () -> flowerPotProperties().lightLevel(state -> 4)
+    );
+    public static final DeferredBlock<FlowerPotBlock> POTTED_MENDBLOOM = BLOCKS.registerBlock(
+            "potted_mendbloom",
+            properties -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, MENDBLOOM, properties),
+            () -> flowerPotProperties().lightLevel(state -> 4)
     );
     public static final DeferredBlock<FlowerPotBlock> POTTED_DAWNBELL = BLOCKS.registerBlock(
             "potted_dawnbell",

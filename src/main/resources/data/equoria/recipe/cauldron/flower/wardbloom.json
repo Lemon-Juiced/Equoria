@@ -1,0 +1,15 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 2,
+  "ingredients": [
+    "equoria:duskbell",
+    "equoria:umbral_petal",
+    "equoria:umbral_petal",
+    "equoria:umbral_petal",
+    "equoria:umbral_petal",
+    "equoria:entropic_ingot"
+  ],
+  "result": {
+    "id": "equoria:wardbloom"
+  }
+}

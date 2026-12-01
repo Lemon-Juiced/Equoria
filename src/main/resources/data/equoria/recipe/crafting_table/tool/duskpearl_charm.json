@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:string",
+    "N": "minecraft:gold_nugget",
+    "D": "equoria:duskpearl"
+  },
+  "pattern": [
+    " S ",
+    "N N",
+    " D "
+  ],
+  "result": {
+    "id": "equoria:duskpearl_charm"
+  }
+}

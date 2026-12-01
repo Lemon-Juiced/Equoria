@@ -37,6 +37,9 @@ public class EquoriaCreativeTabs {
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() == ITEMS_TAB.get()) {
             event.accept(EquoriaItems.WAYROOT.get());
+            event.accept(EquoriaItems.DUSKPEARL_CHARM.get());
+            event.accept(EquoriaItems.DAWN_CENSER.get());
+            event.accept(EquoriaItems.BLINKPETAL.get());
             event.accept(EquoriaItems.DUSKPEARL.get());
             event.accept(EquoriaItems.ENTROPIC_GEM.get());
             event.accept(EquoriaItems.ENTROPIC_INGOT.get());
@@ -82,6 +85,8 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.UMBRAL_PETAL.get());
             event.accept(EquoriaItems.ENTROPIC_FLOWER.get());
             event.accept(EquoriaItems.ENTROPIC_PETAL.get());
+            event.accept(EquoriaItems.WARDBLOOM.get());
+            event.accept(EquoriaItems.MENDBLOOM.get());
         }
     }
 

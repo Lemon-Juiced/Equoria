@@ -11,6 +11,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import site.scalarstudios.equoria.Equoria;
 import site.scalarstudios.equoria.block.EquoriaBlocks;
 import site.scalarstudios.equoria.block.stone.StoneSet;
+import site.scalarstudios.equoria.item.tool.BlinkpetalItem;
+import site.scalarstudios.equoria.item.tool.DawnCenserItem;
+import site.scalarstudios.equoria.item.tool.DuskpearlCharmItem;
 import site.scalarstudios.equoria.item.tool.WayrootItem;
 
 public class EquoriaItems {
@@ -53,6 +56,8 @@ public class EquoriaItems {
     // Flowers
     public static final DeferredItem<BlockItem> DAWNBELL = ITEMS.registerSimpleBlockItem(EquoriaBlocks.DAWNBELL);
     public static final DeferredItem<BlockItem> DUSKBELL = ITEMS.registerSimpleBlockItem(EquoriaBlocks.DUSKBELL);
+    public static final DeferredItem<BlockItem> WARDBLOOM = ITEMS.registerSimpleBlockItem(EquoriaBlocks.WARDBLOOM);
+    public static final DeferredItem<BlockItem> MENDBLOOM = ITEMS.registerSimpleBlockItem(EquoriaBlocks.MENDBLOOM);
 
     // Petals (each can be planted as a sprout that grows into its flower)
     public static final DeferredItem<BlockItem> PURE_PETAL = registerPetal("pure_petal", EquoriaBlocks.DAWNBELL_SPROUT);
@@ -76,6 +81,9 @@ public class EquoriaItems {
     public static final DeferredItem<BlockItem> UMBRALSTONE_CAULDRON = ITEMS.registerSimpleBlockItem(EquoriaBlocks.UMBRALSTONE_CAULDRON);
 
     // Tools
+    public static final DeferredItem<DuskpearlCharmItem> DUSKPEARL_CHARM = ITEMS.registerItem("duskpearl_charm", DuskpearlCharmItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<DawnCenserItem> DAWN_CENSER = ITEMS.registerItem("dawn_censer", DawnCenserItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlinkpetalItem> BLINKPETAL = ITEMS.registerItem("blinkpetal", BlinkpetalItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<WayrootItem> WAYROOT = ITEMS.registerItem("wayroot", WayrootItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
     /**

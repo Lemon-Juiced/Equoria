@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:iron_chain",
+    "P": "equoria:pure_petal",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    " C ",
+    "PGP",
+    " P "
+  ],
+  "result": {
+    "id": "equoria:dawn_censer"
+  }
+}

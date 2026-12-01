@@ -15,5 +15,15 @@ public class EquoriaConfig {
             )
             .defineInRange("spreadChance", 3, 1, 1000);
 
+    // How fast a Mendbloom cures its chunk
+    public static final ModConfigSpec.IntValue MEND_SPEED = BUILDER
+            .comment(
+                    " How many blocks of its chunk a Mendbloom checks each tick, curing every Entropic block it finds. It works",
+                    " through the whole chunk from the bottom of the world to the top, then starts again. A chunk is 98,304 blocks",
+                    " in the Overworld, so the default of 128 takes about 38 seconds to go through it all. Higher is faster but",
+                    " costs more performance."
+            )
+            .defineInRange("mendSpeed", 128, 1, 4096);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

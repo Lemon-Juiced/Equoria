@@ -1,0 +1,15 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 2,
+  "ingredients": [
+    "equoria:dawnbell",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:entropic_gem"
+  ],
+  "result": {
+    "id": "equoria:mendbloom"
+  }
+}

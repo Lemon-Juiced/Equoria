@@ -1,0 +1,14 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 1,
+  "ingredients": [
+    "equoria:duskpearl",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:umbral_petal",
+    "equoria:umbral_petal"
+  ],
+  "result": {
+    "id": "equoria:blinkpetal"
+  }
+}

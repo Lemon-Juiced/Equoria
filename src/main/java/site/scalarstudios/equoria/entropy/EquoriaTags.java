@@ -10,6 +10,9 @@ public class EquoriaTags {
     // Every block Entropy has taken over (used to check whether Entropy is next to a block)
     public static final TagKey<Block> ENTROPIC = block("entropic");
 
+    // Blocks Entropy can never corrupt, like the Wardbloom and Mendbloom
+    public static final TagKey<Block> ENTROPY_IMMUNE = block("entropy_immune");
+
     // What Entropy turns each kind of block into, see Entropy#corrupt
     public static final TagKey<Block> CORRUPTS_TO_GRASS = block("corrupts_to/entropic_grass_block");
     public static final TagKey<Block> CORRUPTS_TO_DIRT = block("corrupts_to/entropic_dirt");
