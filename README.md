@@ -1,25 +1,41 @@
+# Equoria
+***Magical nature, corruption and restoration for Minecraft 26.3+***
 
-Installation information
-=======
+## Overview
+- **Entropy** is a corrupting force that spreads through the world
+- It twists and reshapes the land and the life it touches instead of just destroying them
+- Grow magical plants and use nature itself to push it back
+- Over time, learn to harness Entropy instead of only fighting it
+- Bring pure and tainted forces into **Balance** to create gear beyond Netherite
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Features
+### Entropy
+- Spreads through the world over time, corrupting terrain and the creatures living there
+- A living environmental threat to investigate, contain and understand
+- Changes what it touches into something unfamiliar instead of simply wiping it out
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+### Botany
+- Discover and grow unusual magical plants
+- Plants form symbiotic relationships with each other and the world around them
+- Set up living defenses to stop Entropy from spreading
+- Restore corrupted land back to its natural state
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+### Balance
+- Learn to harness and control Entropy as you progress
+- Combine the pure and tainted parts of materials so they coexist
+- Craft **Balance Tier** equipment and materials, the tier above Netherite
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+## Progression
+```
+Discover Entropy -> Cultivate magical plants -> Contain and restore -> Harness Entropy -> Achieve Balance
+```
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## Notes
+- Entropy Colors: 
+  - Pale Orchid: #A66B9B (Upper Bound)
+  - Muted Amethyst: #552448
+  - Void Violet: #26152F (Lower Bound)
+  - Rift Blue: #3DA5FF (Accent, used for flowing veins and glowing parts)
+
+## License
+Equoria is licensed under the [MIT License](LICENSE.md).
