@@ -1,28 +1,29 @@
 # Equoria
-***Magical nature, corruption and restoration for Minecraft 26.3+***
+***Magical nature, a corruption you unleash yourself, and the plants that hold it back, for Minecraft 26.3+***
 
 ## Requirements
 - [NeoForge](https://neoforged.net/) for Minecraft 26.3+
 - [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) 17.0.2+ (required, used for worn items like the Duskpearl Charm)
 
 ## Overview
-- **Entropy** is a corrupting force that spreads through the world
-- It twists and reshapes the land and the life it touches instead of just destroying them
-- Grow magical plants and use nature itself to push it back
-- Over time, learn to harness Entropy instead of only fighting it
+- **Entropy** is a corrupting force that doesn't exist in the world until you make it
+- Brew an **Entropic Bloom** and it starts spreading, twisting the land and life it touches into something new
+- It holds power you can't get any other way, but once it's loose it doesn't stop on its own
+- Grow magical plants to wall it in, cure what it's taken and keep it under control
 - Bring pure and tainted forces into **Balance** to create gear beyond Netherite
 
 ## Features
 ### Entropy
-- Spreads through the world over time, corrupting terrain and the creatures living there
-- A living environmental threat to investigate, contain and understand
-- Changes what it touches into something unfamiliar instead of simply wiping it out
+- Never generates naturally: every outbreak is one a player started
+- Spreads over time, reshaping terrain and plants instead of just destroying them
+- Corrupts treasure too: a Block of Diamond or Gold left in it turns Entropic, the source of Entropic Gems and Ingots
+- Easy to start, hard to stop, so plan your containment before you brew your first Bloom
 
 ### Botany
 - Discover and grow unusual magical plants
-- Plants form symbiotic relationships with each other and the world around them
-- Set up living defenses to stop Entropy from spreading
-- Restore corrupted land back to its natural state
+- Brew flowers, tools and Entropic Blooms in cauldrons
+- Plant **Wardblooms** to stop Entropy from spreading into a chunk
+- Plant **Mendblooms** to ward a chunk and cure the corruption already in it
 
 ### Balance
 - Learn to harness and control Entropy as you progress
@@ -31,7 +32,7 @@
 
 ## Progression
 ```
-Discover Entropy -> Cultivate magical plants -> Contain and restore -> Harness Entropy -> Achieve Balance
+Gather petals -> Brew an Entropic Bloom -> Harvest what it corrupts -> Contain and cure it -> Achieve Balance
 ```
 
 ## Notes
