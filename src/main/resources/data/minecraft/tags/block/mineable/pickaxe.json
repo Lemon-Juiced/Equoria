@@ -36,6 +36,8 @@
     "equoria:twisted_brick_wall",
     "equoria:copper_cauldron",
     "equoria:purestone_cauldron",
-    "equoria:umbralstone_cauldron"
+    "equoria:umbralstone_cauldron",
+    "equoria:entropic_gem_block",
+    "equoria:entropic_ingot_block"
   ]
 }

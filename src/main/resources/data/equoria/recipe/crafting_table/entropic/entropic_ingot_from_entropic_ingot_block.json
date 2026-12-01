@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "equoria:entropic_ingot_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "equoria:entropic_ingot"
+  }
+}

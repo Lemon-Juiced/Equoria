@@ -40,6 +40,10 @@ public class EquoriaItems {
     public static final DeferredItem<BlockItem> ENTROPIC_CORAL = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_CORAL);
     public static final DeferredItem<BlockItem> ENTROPIC_CORAL_BLOCK = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_CORAL_BLOCK);
 
+    // Entropic Gem and Ingot Blocks
+    public static final DeferredItem<BlockItem> ENTROPIC_GEM_BLOCK = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_GEM_BLOCK);
+    public static final DeferredItem<BlockItem> ENTROPIC_INGOT_BLOCK = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_INGOT_BLOCK);
+
     // Twisted Bricks
     public static final DeferredItem<BlockItem> TWISTED_BRICKS = ITEMS.registerSimpleBlockItem(EquoriaBlocks.TWISTED_BRICKS);
     public static final DeferredItem<BlockItem> TWISTED_BRICK_STAIRS = ITEMS.registerSimpleBlockItem(EquoriaBlocks.TWISTED_BRICK_STAIRS);
@@ -56,6 +60,8 @@ public class EquoriaItems {
     public static final DeferredItem<BlockItem> ENTROPIC_PETAL = registerPetal("entropic_petal", EquoriaBlocks.ENTROPIC_FLOWER_SPROUT);
 
     // Materials
+    public static final DeferredItem<Item> ENTROPIC_GEM = ITEMS.registerSimpleItem("entropic_gem");
+    public static final DeferredItem<Item> ENTROPIC_INGOT = ITEMS.registerSimpleItem("entropic_ingot");
     public static final DeferredItem<Item> DUSKPEARL = ITEMS.registerItem("duskpearl", Item::new, () -> new Item.Properties().stacksTo(16));
 
     // Stone Sets

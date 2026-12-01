@@ -43,7 +43,9 @@ public class Entropy {
             Map.entry(EquoriaTags.CORRUPTS_TO_FUNGUS_STEM, EquoriaBlocks.ENTROPIC_FUNGUS_STEM),
             Map.entry(EquoriaTags.CORRUPTS_TO_RIFT_WEED, EquoriaBlocks.RIFT_WEED),
             Map.entry(EquoriaTags.CORRUPTS_TO_CORAL, EquoriaBlocks.ENTROPIC_CORAL),
-            Map.entry(EquoriaTags.CORRUPTS_TO_CORAL_BLOCK, EquoriaBlocks.ENTROPIC_CORAL_BLOCK)
+            Map.entry(EquoriaTags.CORRUPTS_TO_CORAL_BLOCK, EquoriaBlocks.ENTROPIC_CORAL_BLOCK),
+            Map.entry(EquoriaTags.CORRUPTS_TO_GEM_BLOCK, EquoriaBlocks.ENTROPIC_GEM_BLOCK),
+            Map.entry(EquoriaTags.CORRUPTS_TO_INGOT_BLOCK, EquoriaBlocks.ENTROPIC_INGOT_BLOCK)
     );
 
     /**

@@ -30,6 +30,8 @@ public class EquoriaTags {
     public static final TagKey<Block> CORRUPTS_TO_RIFT_WEED = block("corrupts_to/rift_weed");
     public static final TagKey<Block> CORRUPTS_TO_CORAL = block("corrupts_to/entropic_coral");
     public static final TagKey<Block> CORRUPTS_TO_CORAL_BLOCK = block("corrupts_to/entropic_coral_block");
+    public static final TagKey<Block> CORRUPTS_TO_GEM_BLOCK = block("corrupts_to/entropic_gem_block");
+    public static final TagKey<Block> CORRUPTS_TO_INGOT_BLOCK = block("corrupts_to/entropic_ingot_block");
 
     // Tall plants that are corrupted all at once, from the bottom of the stack up, so the upper parts don't break off
     public static final TagKey<Block> CORRUPTS_AS_COLUMN = block("corrupts_as_column");

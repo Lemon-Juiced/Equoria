@@ -314,6 +314,27 @@ public class EquoriaBlocks {
                     .lightLevel(state -> 3)
     );
 
+    // Block of Entropic Gem and Block of Entropic Ingot (what Blocks of Diamond and Gold become; they glow but don't spread)
+    public static final DeferredBlock<Block> ENTROPIC_GEM_BLOCK = BLOCKS.registerSimpleBlock(
+            "entropic_gem_block",
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 6)
+    );
+    public static final DeferredBlock<Block> ENTROPIC_INGOT_BLOCK = BLOCKS.registerSimpleBlock(
+            "entropic_ingot_block",
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.BELL)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 6)
+    );
+
     // Twisted Bricks (made from Twisted Ooze)
     public static final DeferredBlock<Block> TWISTED_BRICKS = BLOCKS.registerSimpleBlock("twisted_bricks", EquoriaBlocks::twistedBrickProperties);
     public static final DeferredBlock<StairBlock> TWISTED_BRICK_STAIRS = BLOCKS.registerBlock(

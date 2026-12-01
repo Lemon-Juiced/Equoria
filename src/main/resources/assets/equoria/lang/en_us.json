@@ -24,6 +24,8 @@
   "block.equoria.rift_weed": "Rift Weed",
   "block.equoria.entropic_coral": "Entropic Coral",
   "block.equoria.entropic_coral_block": "Entropic Coral Block",
+  "block.equoria.entropic_gem_block": "Block of Entropic Gem",
+  "block.equoria.entropic_ingot_block": "Block of Entropic Ingot",
 
   "block.equoria.twisted_bricks": "Twisted Bricks",
   "block.equoria.twisted_brick_stairs": "Twisted Brick Stairs",
@@ -42,6 +44,8 @@
   "item.equoria.umbral_petal": "Umbral Petal",
   "item.equoria.entropic_petal": "Entropic Petal",
   "item.equoria.duskpearl": "Duskpearl",
+  "item.equoria.entropic_gem": "Entropic Gem",
+  "item.equoria.entropic_ingot": "Entropic Ingot",
 
   "block.equoria.purestone": "Purestone",
   "block.equoria.purestone_stairs": "Purestone Stairs",

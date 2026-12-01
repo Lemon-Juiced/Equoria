@@ -21,6 +21,8 @@
     "equoria:entropic_fungus_stem",
     "equoria:rift_weed",
     "equoria:entropic_coral",
-    "equoria:entropic_coral_block"
+    "equoria:entropic_coral_block",
+    "equoria:entropic_gem_block",
+    "equoria:entropic_ingot_block"
   ]
 }

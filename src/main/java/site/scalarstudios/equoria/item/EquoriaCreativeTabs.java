@@ -38,6 +38,8 @@ public class EquoriaCreativeTabs {
         if (event.getTab() == ITEMS_TAB.get()) {
             event.accept(EquoriaItems.WAYROOT.get());
             event.accept(EquoriaItems.DUSKPEARL.get());
+            event.accept(EquoriaItems.ENTROPIC_GEM.get());
+            event.accept(EquoriaItems.ENTROPIC_INGOT.get());
             event.accept(EquoriaItems.COPPER_CAULDRON.get());
             event.accept(EquoriaItems.PURESTONE_CAULDRON.get());
             event.accept(EquoriaItems.UMBRALSTONE_CAULDRON.get());
@@ -63,6 +65,8 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.RIFT_WEED.get());
             event.accept(EquoriaItems.ENTROPIC_CORAL.get());
             event.accept(EquoriaItems.ENTROPIC_CORAL_BLOCK.get());
+            event.accept(EquoriaItems.ENTROPIC_GEM_BLOCK.get());
+            event.accept(EquoriaItems.ENTROPIC_INGOT_BLOCK.get());
             EquoriaBlocks.PURESTONE.all().forEach(event::accept);
             EquoriaBlocks.UMBRALSTONE.all().forEach(event::accept);
             event.accept(EquoriaItems.TWISTED_BRICKS.get());
