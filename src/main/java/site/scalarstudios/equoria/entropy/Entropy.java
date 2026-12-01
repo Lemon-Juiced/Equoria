@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import site.scalarstudios.equoria.EquoriaConfig;
 import site.scalarstudios.equoria.block.entropic.EntropicTendrilsBlock;
 import site.scalarstudios.equoria.block.EquoriaBlocks;
+import site.scalarstudios.equoria.block.flower.MendbloomBlockEntity;
 import site.scalarstudios.equoria.block.flower.WardbloomBlockEntity;
 
 import java.util.ArrayList;
@@ -221,15 +222,15 @@ public class Entropy {
     }
 
     /**
-     * Checks whether a block is in a chunk with a Wardbloom, which Entropy can't spread into or within
+     * Checks whether a block is in a chunk with a Wardbloom or Mendbloom, which Entropy can't spread into or within
      *
      * @param level the level
      * @param pos   the block's position
-     * @return true if the block's chunk has a Wardbloom
+     * @return true if the block's chunk has a Wardbloom or Mendbloom
      */
     public static boolean isWarded(Level level, BlockPos pos) {
         return level.isLoaded(pos) && level.getChunkAt(pos).getBlockEntities().values().stream()
-                .anyMatch(blockEntity -> blockEntity instanceof WardbloomBlockEntity);
+                .anyMatch(blockEntity -> blockEntity instanceof WardbloomBlockEntity || blockEntity instanceof MendbloomBlockEntity);
     }
 
     /**
