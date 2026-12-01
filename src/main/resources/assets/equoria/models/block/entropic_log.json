@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "equoria:block/entropic_log_top",
+    "side": "equoria:block/entropic_log"
+  }
+}

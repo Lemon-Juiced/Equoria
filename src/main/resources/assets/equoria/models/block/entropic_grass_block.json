@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "equoria:block/entropic_dirt",
+    "particle": "equoria:block/entropic_dirt",
+    "side": "equoria:block/entropic_grass_block_side",
+    "top": "equoria:block/entropic_grass_block_top"
+  }
+}

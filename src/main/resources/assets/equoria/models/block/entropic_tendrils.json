@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/glow_lichen",
+  "textures": {
+    "glow_lichen": "equoria:block/entropic_tendrils",
+    "particle": "equoria:block/entropic_tendrils"
+  }
+}

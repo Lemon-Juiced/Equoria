@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": "minecraft:tool/can_shear",
+          "name": "equoria:entropic_shrub"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "equoria:blocks/entropic_shrub"
+}
