@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "equoria:umbral_petal",
+    "E": "minecraft:ender_pearl"
+  },
+  "pattern": [
+    " D ",
+    "DED",
+    " D "
+  ],
+  "result": {
+    "id": "equoria:duskpearl"
+  }
+}

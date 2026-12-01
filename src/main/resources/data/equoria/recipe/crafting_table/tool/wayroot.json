@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": "minecraft:gold_nugget",
+    "P": "equoria:duskpearl",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " NP",
+    " SN",
+    "S  "
+  ],
+  "result": {
+    "id": "equoria:wayroot"
+  }
+}
