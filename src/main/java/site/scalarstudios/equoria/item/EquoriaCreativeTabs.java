@@ -24,14 +24,14 @@ public class EquoriaCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BLOCKS_TAB = CREATIVE_MODE_TABS.register("blocks", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.equoria.blocks"))
             .icon(() -> new ItemStack(EquoriaItems.ENTROPIC_GRASS_BLOCK.get()))
-            .withTabsBefore(ITEMS_TAB.getKey())
+            .withTabsBefore(ITEMS_TAB.getId())
             .build());
 
     // Flowers (flowers and the petals that plant them)
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FLOWERS_TAB = CREATIVE_MODE_TABS.register("flowers", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.equoria.flowers"))
             .icon(() -> new ItemStack(EquoriaItems.DAWNBELL.get()))
-            .withTabsBefore(BLOCKS_TAB.getKey())
+            .withTabsBefore(BLOCKS_TAB.getId())
             .build());
 
     public static void registerTabs(BuildCreativeModeTabContentsEvent event) {
@@ -51,8 +51,21 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.ENTROPIC_LEAVES.get());
             event.accept(EquoriaItems.ENTROPIC_SHRUB.get());
             event.accept(EquoriaItems.ENTROPIC_TENDRILS.get());
+            event.accept(EquoriaItems.TWISTED_OOZE.get());
+            event.accept(EquoriaItems.ENTROPIC_REEDS.get());
+            event.accept(EquoriaItems.ENTROPIC_CACTUS.get());
+            event.accept(EquoriaItems.ENTROPIC_FUNGUS.get());
+            event.accept(EquoriaItems.ENTROPIC_FUNGUS_BLOCK.get());
+            event.accept(EquoriaItems.ENTROPIC_FUNGUS_STEM.get());
+            event.accept(EquoriaItems.RIFT_WEED.get());
+            event.accept(EquoriaItems.ENTROPIC_CORAL.get());
+            event.accept(EquoriaItems.ENTROPIC_CORAL_BLOCK.get());
             EquoriaBlocks.PURESTONE.all().forEach(event::accept);
             EquoriaBlocks.UMBRALSTONE.all().forEach(event::accept);
+            event.accept(EquoriaItems.TWISTED_BRICKS.get());
+            event.accept(EquoriaItems.TWISTED_BRICK_STAIRS.get());
+            event.accept(EquoriaItems.TWISTED_BRICK_SLAB.get());
+            event.accept(EquoriaItems.TWISTED_BRICK_WALL.get());
         }
 
         if (event.getTab() == FLOWERS_TAB.get()) {

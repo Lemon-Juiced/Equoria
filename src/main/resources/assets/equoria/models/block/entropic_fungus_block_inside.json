@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_single_face",
+  "textures": {
+    "texture": "equoria:block/entropic_fungus_block_inside"
+  }
+}

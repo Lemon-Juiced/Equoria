@@ -30,6 +30,21 @@ public class EquoriaItems {
     public static final DeferredItem<BlockItem> ENTROPIC_SHRUB = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_SHRUB);
     public static final DeferredItem<BlockItem> ENTROPIC_FLOWER = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_FLOWER);
     public static final DeferredItem<BlockItem> ENTROPIC_TENDRILS = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_TENDRILS);
+    public static final DeferredItem<BlockItem> TWISTED_OOZE = ITEMS.registerSimpleBlockItem(EquoriaBlocks.TWISTED_OOZE);
+    public static final DeferredItem<BlockItem> ENTROPIC_REEDS = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_REEDS);
+    public static final DeferredItem<BlockItem> ENTROPIC_CACTUS = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_CACTUS);
+    public static final DeferredItem<BlockItem> ENTROPIC_FUNGUS = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_FUNGUS);
+    public static final DeferredItem<BlockItem> ENTROPIC_FUNGUS_BLOCK = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_FUNGUS_BLOCK);
+    public static final DeferredItem<BlockItem> ENTROPIC_FUNGUS_STEM = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_FUNGUS_STEM);
+    public static final DeferredItem<BlockItem> RIFT_WEED = ITEMS.registerSimpleBlockItem(EquoriaBlocks.RIFT_WEED);
+    public static final DeferredItem<BlockItem> ENTROPIC_CORAL = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_CORAL);
+    public static final DeferredItem<BlockItem> ENTROPIC_CORAL_BLOCK = ITEMS.registerSimpleBlockItem(EquoriaBlocks.ENTROPIC_CORAL_BLOCK);
+
+    // Twisted Bricks
+    public static final DeferredItem<BlockItem> TWISTED_BRICKS = ITEMS.registerSimpleBlockItem(EquoriaBlocks.TWISTED_BRICKS);
+    public static final DeferredItem<BlockItem> TWISTED_BRICK_STAIRS = ITEMS.registerSimpleBlockItem(EquoriaBlocks.TWISTED_BRICK_STAIRS);
+    public static final DeferredItem<BlockItem> TWISTED_BRICK_SLAB = ITEMS.registerSimpleBlockItem(EquoriaBlocks.TWISTED_BRICK_SLAB);
+    public static final DeferredItem<BlockItem> TWISTED_BRICK_WALL = ITEMS.registerSimpleBlockItem(EquoriaBlocks.TWISTED_BRICK_WALL);
 
     // Flowers
     public static final DeferredItem<BlockItem> DAWNBELL = ITEMS.registerSimpleBlockItem(EquoriaBlocks.DAWNBELL);

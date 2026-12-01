@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "equoria:twisted_bricks",
+  "result": {
+    "id": "equoria:twisted_brick_stairs"
+  }
+}

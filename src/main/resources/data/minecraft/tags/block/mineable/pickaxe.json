@@ -28,6 +28,11 @@
     "equoria:cracked_umbralstone_bricks",
     "equoria:chiseled_umbralstone_bricks",
     "equoria:umbralstone_button",
-    "equoria:umbralstone_pressure_plate"
+    "equoria:umbralstone_pressure_plate",
+    "equoria:entropic_coral_block",
+    "equoria:twisted_bricks",
+    "equoria:twisted_brick_stairs",
+    "equoria:twisted_brick_slab",
+    "equoria:twisted_brick_wall"
   ]
 }

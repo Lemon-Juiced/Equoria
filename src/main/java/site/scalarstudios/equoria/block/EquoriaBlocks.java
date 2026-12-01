@@ -5,13 +5,17 @@ import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.block.BaseCoralPlantBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.GlowLichenBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -22,11 +26,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import site.scalarstudios.equoria.Equoria;
 import site.scalarstudios.equoria.block.entropic.EntropicBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicBloomBlock;
+import site.scalarstudios.equoria.block.entropic.EntropicCactusBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicFallingBlock;
+import site.scalarstudios.equoria.block.entropic.EntropicFungusBlock;
+import site.scalarstudios.equoria.block.entropic.EntropicHugeFungusBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicLeavesBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicLogBlock;
+import site.scalarstudios.equoria.block.entropic.EntropicReedsBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicShrubBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicTendrilsBlock;
+import site.scalarstudios.equoria.block.entropic.RiftWeedBlock;
 import site.scalarstudios.equoria.block.flower.PetalSproutBlock;
 import site.scalarstudios.equoria.block.stone.StoneSet;
 
@@ -197,6 +206,123 @@ public class EquoriaBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
+    // Twisted Ooze (what clay becomes)
+    public static final DeferredBlock<EntropicBlock> TWISTED_OOZE = BLOCKS.registerBlock(
+            "twisted_ooze",
+            EntropicBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.FLUTE)
+                    .strength(0.6F)
+                    .randomTicks()
+                    .sound(SoundType.GRAVEL)
+                    .lightLevel(state -> 3)
+    );
+
+    // Entropic Reeds (what sugar cane becomes)
+    public static final DeferredBlock<EntropicReedsBlock> ENTROPIC_REEDS = BLOCKS.registerBlock(
+            "entropic_reeds",
+            EntropicReedsBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .pushReaction(PushReaction.POPPED)
+                    .lightLevel(state -> 4)
+    );
+
+    // Entropic Cactus (what cactus becomes)
+    public static final DeferredBlock<EntropicCactusBlock> ENTROPIC_CACTUS = BLOCKS.registerBlock(
+            "entropic_cactus",
+            EntropicCactusBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(0.4F)
+                    .sound(SoundType.WOOL)
+                    .pushReaction(PushReaction.POPPED)
+                    .lightLevel(state -> 3)
+    );
+
+    // Entropic Fungus (what small mushrooms become)
+    public static final DeferredBlock<EntropicFungusBlock> ENTROPIC_FUNGUS = BLOCKS.registerBlock(
+            "entropic_fungus",
+            EntropicFungusBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .pushReaction(PushReaction.POPPED)
+                    .lightLevel(state -> 5)
+                    .emissiveRendering(state -> true)
+    );
+
+    // Entropic Fungus Block and Stem (what the blocks of huge mushrooms become)
+    public static final DeferredBlock<EntropicHugeFungusBlock> ENTROPIC_FUNGUS_BLOCK = BLOCKS.registerBlock(
+            "entropic_fungus_block",
+            EntropicHugeFungusBlock::new,
+            () -> hugeFungusProperties().mapColor(MapColor.COLOR_LIGHT_BLUE).lightLevel(state -> 4)
+    );
+    public static final DeferredBlock<EntropicHugeFungusBlock> ENTROPIC_FUNGUS_STEM = BLOCKS.registerBlock(
+            "entropic_fungus_stem",
+            EntropicHugeFungusBlock::new,
+            () -> hugeFungusProperties().mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 3)
+    );
+
+    // Rift Weed (what seagrass and kelp become)
+    public static final DeferredBlock<RiftWeedBlock> RIFT_WEED = BLOCKS.registerBlock(
+            "rift_weed",
+            RiftWeedBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .replaceable()
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.POPPED)
+                    .lightLevel(state -> 6)
+                    .emissiveRendering(state -> true)
+    );
+
+    // Entropic Coral (what coral plants and fans become)
+    public static final DeferredBlock<BaseCoralPlantBlock> ENTROPIC_CORAL = BLOCKS.registerBlock(
+            "entropic_coral",
+            BaseCoralPlantBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.POPPED)
+                    .lightLevel(state -> 5)
+                    .emissiveRendering(state -> true)
+    );
+
+    // Entropic Coral Block (what coral blocks become)
+    public static final DeferredBlock<EntropicBlock> ENTROPIC_CORAL_BLOCK = BLOCKS.registerBlock(
+            "entropic_coral_block",
+            EntropicBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(1.5F, 6.0F)
+                    .randomTicks()
+                    .sound(SoundType.CORAL_BLOCK)
+                    .lightLevel(state -> 3)
+    );
+
+    // Twisted Bricks (made from Twisted Ooze)
+    public static final DeferredBlock<Block> TWISTED_BRICKS = BLOCKS.registerSimpleBlock("twisted_bricks", EquoriaBlocks::twistedBrickProperties);
+    public static final DeferredBlock<StairBlock> TWISTED_BRICK_STAIRS = BLOCKS.registerBlock(
+            "twisted_brick_stairs",
+            properties -> new StairBlock(TWISTED_BRICKS.get().defaultBlockState(), properties),
+            EquoriaBlocks::twistedBrickProperties
+    );
+    public static final DeferredBlock<SlabBlock> TWISTED_BRICK_SLAB = BLOCKS.registerBlock("twisted_brick_slab", SlabBlock::new, EquoriaBlocks::twistedBrickProperties);
+    public static final DeferredBlock<WallBlock> TWISTED_BRICK_WALL = BLOCKS.registerBlock("twisted_brick_wall", WallBlock::new, () -> twistedBrickProperties().forceSolidOn());
+
     // Dawnbell (a white flower, crafted into Pure Petal)
     public static final DeferredBlock<FlowerBlock> DAWNBELL = BLOCKS.registerBlock(
             "dawnbell",
@@ -250,6 +376,33 @@ public class EquoriaBlocks {
 
     // Umbralstone (stone darkened with Umbral Petal)
     public static final StoneSet UMBRALSTONE = new StoneSet(BLOCKS, "umbralstone", MapColor.TERRACOTTA_BLUE);
+
+    /**
+     * Block properties for the blocks of a huge Entropic fungus, matching vanilla mushroom blocks
+     *
+     * @return the properties
+     */
+    private static BlockBehaviour.Properties hugeFungusProperties() {
+        return BlockBehaviour.Properties.of()
+                .instrument(NoteBlockInstrument.BASS)
+                .strength(0.2F)
+                .randomTicks()
+                .sound(SoundType.WOOD)
+                .ignitedByLava();
+    }
+
+    /**
+     * Block properties for the Twisted Brick blocks, matching vanilla bricks
+     *
+     * @return the properties
+     */
+    private static BlockBehaviour.Properties twistedBrickProperties() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_PURPLE)
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .requiresCorrectToolForDrops()
+                .strength(2.0F, 6.0F);
+    }
 
     /**
      * Block properties for a small flower, matching vanilla flowers

@@ -1,5 +1,7 @@
 {
   "values": [
-    "equoria:entropic_log"
+    "equoria:entropic_log",
+    "equoria:entropic_fungus_block",
+    "equoria:entropic_fungus_stem"
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "equoria:block/twisted_bricks",
+    "side": "equoria:block/twisted_bricks",
+    "top": "equoria:block/twisted_bricks"
+  }
+}

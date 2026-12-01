@@ -1,7 +1,5 @@
 {
   "values": [
-    "#minecraft:base_stone_overworld",
-    "minecraft:cobblestone",
-    "minecraft:mossy_cobblestone"
+    "#minecraft:base_stone_overworld"
   ]
 }

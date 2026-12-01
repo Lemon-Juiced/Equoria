@@ -20,6 +20,19 @@ public class EquoriaTags {
     public static final TagKey<Block> CORRUPTS_TO_LEAVES = block("corrupts_to/entropic_leaves");
     public static final TagKey<Block> CORRUPTS_TO_SHRUB = block("corrupts_to/entropic_shrub");
     public static final TagKey<Block> CORRUPTS_TO_FLOWER = block("corrupts_to/entropic_flower");
+    public static final TagKey<Block> CORRUPTS_TO_TENDRILS = block("corrupts_to/entropic_tendrils");
+    public static final TagKey<Block> CORRUPTS_TO_TWISTED_OOZE = block("corrupts_to/twisted_ooze");
+    public static final TagKey<Block> CORRUPTS_TO_REEDS = block("corrupts_to/entropic_reeds");
+    public static final TagKey<Block> CORRUPTS_TO_CACTUS = block("corrupts_to/entropic_cactus");
+    public static final TagKey<Block> CORRUPTS_TO_FUNGUS = block("corrupts_to/entropic_fungus");
+    public static final TagKey<Block> CORRUPTS_TO_FUNGUS_BLOCK = block("corrupts_to/entropic_fungus_block");
+    public static final TagKey<Block> CORRUPTS_TO_FUNGUS_STEM = block("corrupts_to/entropic_fungus_stem");
+    public static final TagKey<Block> CORRUPTS_TO_RIFT_WEED = block("corrupts_to/rift_weed");
+    public static final TagKey<Block> CORRUPTS_TO_CORAL = block("corrupts_to/entropic_coral");
+    public static final TagKey<Block> CORRUPTS_TO_CORAL_BLOCK = block("corrupts_to/entropic_coral_block");
+
+    // Tall plants that are corrupted all at once, from the bottom of the stack up, so the upper parts don't break off
+    public static final TagKey<Block> CORRUPTS_AS_COLUMN = block("corrupts_as_column");
 
     /**
      * Creates an Equoria block tag

@@ -13,6 +13,7 @@ import site.scalarstudios.equoria.EquoriaConfig;
 import site.scalarstudios.equoria.block.entropic.EntropicTendrilsBlock;
 import site.scalarstudios.equoria.block.EquoriaBlocks;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -32,7 +33,17 @@ public class Entropy {
             Map.entry(EquoriaTags.CORRUPTS_TO_LOG, EquoriaBlocks.ENTROPIC_LOG),
             Map.entry(EquoriaTags.CORRUPTS_TO_LEAVES, EquoriaBlocks.ENTROPIC_LEAVES),
             Map.entry(EquoriaTags.CORRUPTS_TO_SHRUB, EquoriaBlocks.ENTROPIC_SHRUB),
-            Map.entry(EquoriaTags.CORRUPTS_TO_FLOWER, EquoriaBlocks.ENTROPIC_FLOWER)
+            Map.entry(EquoriaTags.CORRUPTS_TO_FLOWER, EquoriaBlocks.ENTROPIC_FLOWER),
+            Map.entry(EquoriaTags.CORRUPTS_TO_TENDRILS, EquoriaBlocks.ENTROPIC_TENDRILS),
+            Map.entry(EquoriaTags.CORRUPTS_TO_TWISTED_OOZE, EquoriaBlocks.TWISTED_OOZE),
+            Map.entry(EquoriaTags.CORRUPTS_TO_REEDS, EquoriaBlocks.ENTROPIC_REEDS),
+            Map.entry(EquoriaTags.CORRUPTS_TO_CACTUS, EquoriaBlocks.ENTROPIC_CACTUS),
+            Map.entry(EquoriaTags.CORRUPTS_TO_FUNGUS, EquoriaBlocks.ENTROPIC_FUNGUS),
+            Map.entry(EquoriaTags.CORRUPTS_TO_FUNGUS_BLOCK, EquoriaBlocks.ENTROPIC_FUNGUS_BLOCK),
+            Map.entry(EquoriaTags.CORRUPTS_TO_FUNGUS_STEM, EquoriaBlocks.ENTROPIC_FUNGUS_STEM),
+            Map.entry(EquoriaTags.CORRUPTS_TO_RIFT_WEED, EquoriaBlocks.RIFT_WEED),
+            Map.entry(EquoriaTags.CORRUPTS_TO_CORAL, EquoriaBlocks.ENTROPIC_CORAL),
+            Map.entry(EquoriaTags.CORRUPTS_TO_CORAL_BLOCK, EquoriaBlocks.ENTROPIC_CORAL_BLOCK)
     );
 
     /**
@@ -101,19 +112,80 @@ public class Entropy {
     }
 
     /**
-     * Corrupts a block if Entropy can
+     * Corrupts a block if Entropy can. Tall plants (tall grass, tall flowers, sugar cane, cactus, kelp and so on) are
+     * corrupted as a whole stack at once. If the Entropic version can't survive where the block is, such as a coral fan
+     * on a wall or the top half of tall grass, the block withers away instead.
      *
      * @param level the level
      * @param pos   the block's position
      * @return true if the block was corrupted
      */
     public static boolean tryCorrupt(ServerLevel level, BlockPos pos) {
-        Optional<BlockState> corrupted = corrupt(level.getBlockState(pos));
-        if (corrupted.isPresent()) {
-            level.setBlock(pos, corrupted.get(), Block.UPDATE_ALL);
+        BlockState state = level.getBlockState(pos);
+        if (!canCorrupt(state)) {
+            return false;
+        }
+        if (!state.is(EquoriaTags.CORRUPTS_AS_COLUMN)) {
+            corruptAt(level, pos, state);
             return true;
         }
-        return false;
+        BlockPos bottom = pos;
+        while (isColumnPart(level.getBlockState(bottom.below()))) {
+            bottom = bottom.below();
+        }
+        List<BlockPos> parts = new ArrayList<>();
+        for (BlockPos part = bottom; isColumnPart(level.getBlockState(part)); part = part.above()) {
+            parts.add(part);
+        }
+        // The whole stack changes before any neighbor is told, otherwise the top half of a two block plant (like tall
+        // grass) breaks itself as soon as its bottom half changes
+        for (BlockPos part : parts) {
+            corruptAt(level, part, level.getBlockState(part), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+        for (BlockPos part : parts) {
+            BlockState changed = level.getBlockState(part);
+            changed.updateNeighbourShapes(level, part, Block.UPDATE_ALL);
+            level.updateNeighborsAt(part, changed.getBlock(), null);
+        }
+        return true;
+    }
+
+    /**
+     * Replaces a block with its Entropic version, or removes it if the Entropic version can't survive there
+     *
+     * @param level the level
+     * @param pos   the block's position
+     * @param state the block, which must be one Entropy can corrupt
+     */
+    private static void corruptAt(ServerLevel level, BlockPos pos, BlockState state) {
+        corruptAt(level, pos, state, Block.UPDATE_ALL);
+    }
+
+    /**
+     * Replaces a block with its Entropic version, or removes it if the Entropic version can't survive there
+     *
+     * @param level the level
+     * @param pos   the block's position
+     * @param state the block, which must be one Entropy can corrupt
+     * @param flags the block update flags to use
+     */
+    private static void corruptAt(ServerLevel level, BlockPos pos, BlockState state, int flags) {
+        BlockState corrupted = corrupt(state).orElseThrow();
+        if (corrupted.canSurvive(level, pos)) {
+            level.setBlock(pos, corrupted, flags);
+        } else {
+            level.setBlock(pos, level.getFluidState(pos).createLegacyBlock(), flags);
+        }
+    }
+
+    /**
+     * Checks whether a block is part of a tall plant that Entropy corrupts as a whole stack
+     *
+     * @param state the block
+     * @return true if the block is a tall plant Entropy can corrupt
+     */
+    private static boolean isColumnPart(BlockState state) {
+        return state.is(EquoriaTags.CORRUPTS_AS_COLUMN) && canCorrupt(state);
     }
 
     /**

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "equoria:twisted_ooze"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "equoria:blocks/twisted_ooze"
+}

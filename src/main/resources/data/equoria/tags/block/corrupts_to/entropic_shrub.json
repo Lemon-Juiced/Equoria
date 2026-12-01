@@ -9,6 +9,8 @@
     "minecraft:tall_dry_grass",
     "minecraft:firefly_bush",
     "equoria:dawnbell_sprout",
-    "equoria:duskbell_sprout"
+    "equoria:duskbell_sprout",
+    "minecraft:tall_grass",
+    "minecraft:large_fern"
   ]
 }
