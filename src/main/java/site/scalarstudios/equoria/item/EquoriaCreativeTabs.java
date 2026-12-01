@@ -14,7 +14,7 @@ import site.scalarstudios.equoria.block.EquoriaBlocks;
 public class EquoriaCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Equoria.MODID);
 
-    // Items (tools and materials)
+    // Items (tools, materials and petals)
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ITEMS_TAB = CREATIVE_MODE_TABS.register("items", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.equoria.items"))
             .icon(() -> new ItemStack(EquoriaItems.WAYROOT.get()))
@@ -27,7 +27,7 @@ public class EquoriaCreativeTabs {
             .withTabsBefore(ITEMS_TAB.getId())
             .build());
 
-    // Flowers (flowers and the petals that plant them)
+    // Flowers
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FLOWERS_TAB = CREATIVE_MODE_TABS.register("flowers", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.equoria.flowers"))
             .icon(() -> new ItemStack(EquoriaItems.DAWNBELL.get()))
@@ -40,6 +40,11 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.DUSKPEARL_CHARM.get());
             event.accept(EquoriaItems.DAWN_CENSER.get());
             event.accept(EquoriaItems.BLINKPETAL.get());
+            event.accept(EquoriaItems.GREATER_BLINKPETAL.get());
+            event.accept(EquoriaItems.PETALSTRIDE_SASH.get());
+            event.accept(EquoriaItems.PURE_PETAL.get());
+            event.accept(EquoriaItems.UMBRAL_PETAL.get());
+            event.accept(EquoriaItems.ENTROPIC_PETAL.get());
             event.accept(EquoriaItems.DUSKPEARL.get());
             event.accept(EquoriaItems.ENTROPIC_GEM.get());
             event.accept(EquoriaItems.ENTROPIC_INGOT.get());
@@ -49,7 +54,6 @@ public class EquoriaCreativeTabs {
         }
 
         if (event.getTab() == BLOCKS_TAB.get()) {
-            event.accept(EquoriaItems.ENTROPIC_BLOOM.get());
             event.accept(EquoriaItems.ENTROPIC_GRASS_BLOCK.get());
             event.accept(EquoriaItems.ENTROPIC_DIRT.get());
             event.accept(EquoriaItems.ENTROPIC_STONE.get());
@@ -80,11 +84,9 @@ public class EquoriaCreativeTabs {
 
         if (event.getTab() == FLOWERS_TAB.get()) {
             event.accept(EquoriaItems.DAWNBELL.get());
-            event.accept(EquoriaItems.PURE_PETAL.get());
             event.accept(EquoriaItems.DUSKBELL.get());
-            event.accept(EquoriaItems.UMBRAL_PETAL.get());
+            event.accept(EquoriaItems.ENTROPIC_BLOOM.get());
             event.accept(EquoriaItems.ENTROPIC_FLOWER.get());
-            event.accept(EquoriaItems.ENTROPIC_PETAL.get());
             event.accept(EquoriaItems.WARDBLOOM.get());
             event.accept(EquoriaItems.MENDBLOOM.get());
         }
