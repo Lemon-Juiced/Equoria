@@ -5,10 +5,14 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import site.scalarstudios.equoria.block.EquoriaBlockEntities;
 import site.scalarstudios.equoria.block.EquoriaBlocks;
 import site.scalarstudios.equoria.item.component.EquoriaComponents;
 import site.scalarstudios.equoria.item.EquoriaCreativeTabs;
 import site.scalarstudios.equoria.item.EquoriaItems;
+import site.scalarstudios.equoria.recipe.EquoriaRecipes;
 
 @Mod(Equoria.MODID)
 public class Equoria {
@@ -20,14 +24,19 @@ public class Equoria {
         // Register Config
         modContainer.registerConfig(ModConfig.Type.SYNCED, EquoriaConfig.SPEC);
 
-        // Register Blocks, Items and Data Components
+        // Register Blocks, Block Entities, Items, Data Components and Recipes
         EquoriaBlocks.register(modEventBus);
+        EquoriaBlockEntities.register(modEventBus);
         EquoriaItems.register(modEventBus);
         EquoriaComponents.register(modEventBus);
+        EquoriaRecipes.register(modEventBus);
 
         // Register Creative Tabs
         EquoriaCreativeTabs.register(modEventBus);
         modEventBus.addListener(EquoriaCreativeTabs::registerTabs);
+
+        // Send cauldron recipes to players (for JEI), since recipes otherwise stay on the server
+        NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> event.sendRecipes(EquoriaRecipes.CAULDRON_TYPE.get()));
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {}

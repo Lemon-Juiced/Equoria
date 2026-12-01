@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "equoria:block/umbralstone_cauldron"
+    },
+    "filled=true": {
+      "model": "equoria:block/umbralstone_cauldron_filled"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "equoria:block/copper_cauldron"
+    },
+    "filled=true": {
+      "model": "equoria:block/copper_cauldron_filled"
+    }
+  }
+}

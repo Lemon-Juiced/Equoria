@@ -1,0 +1,12 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 1,
+  "ingredients": [
+    "equoria:umbral_petal",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "equoria:duskbell",
+    "count": 2
+  }
+}

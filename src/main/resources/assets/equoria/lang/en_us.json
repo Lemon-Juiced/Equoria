@@ -73,6 +73,19 @@
   "block.equoria.cracked_umbralstone_bricks": "Cracked Umbralstone Bricks",
   "block.equoria.chiseled_umbralstone_bricks": "Chiseled Umbralstone Bricks",
 
+  "block.equoria.copper_cauldron": "Copper Cauldron",
+  "block.equoria.purestone_cauldron": "Purestone Cauldron",
+  "block.equoria.umbralstone_cauldron": "Umbralstone Cauldron",
+  "block.equoria.cauldron.empty": "Fill the cauldron with water first",
+  "block.equoria.cauldron.water": "The cauldron holds only water",
+  "block.equoria.cauldron.holding": "Holding: %s",
+  "block.equoria.cauldron.full": "The cauldron can't hold any more",
+
+  "jei.equoria.cauldron": "Cauldron",
+  "jei.equoria.cauldron.water": "Fill the cauldron with water first",
+  "jei.equoria.cauldron.tier_1": "Any cauldron",
+  "jei.equoria.cauldron.tier_2": "Purestone or Umbralstone Cauldron",
+
   "item.equoria.wayroot": "Wayroot",
   "item.equoria.wayroot.bound": "The Wayroot takes root at %s, %s, %s",
   "item.equoria.wayroot.unbound": "The Wayroot hasn't taken root anywhere yet",

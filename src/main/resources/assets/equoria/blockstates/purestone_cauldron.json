@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "equoria:block/purestone_cauldron"
+    },
+    "filled=true": {
+      "model": "equoria:block/purestone_cauldron_filled"
+    }
+  }
+}

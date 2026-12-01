@@ -1,0 +1,15 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 1,
+  "ingredients": [
+    "equoria:umbral_petal",
+    "equoria:umbral_petal",
+    "equoria:umbral_petal",
+    "equoria:umbral_petal",
+    "equoria:duskpearl",
+    "minecraft:sculk"
+  ],
+  "result": {
+    "id": "equoria:entropic_bloom"
+  }
+}

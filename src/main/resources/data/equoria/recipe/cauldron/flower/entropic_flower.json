@@ -1,0 +1,12 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 1,
+  "ingredients": [
+    "equoria:entropic_petal",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "equoria:entropic_flower",
+    "count": 2
+  }
+}

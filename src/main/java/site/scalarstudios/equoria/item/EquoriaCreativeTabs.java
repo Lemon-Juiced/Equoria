@@ -38,6 +38,9 @@ public class EquoriaCreativeTabs {
         if (event.getTab() == ITEMS_TAB.get()) {
             event.accept(EquoriaItems.WAYROOT.get());
             event.accept(EquoriaItems.DUSKPEARL.get());
+            event.accept(EquoriaItems.COPPER_CAULDRON.get());
+            event.accept(EquoriaItems.PURESTONE_CAULDRON.get());
+            event.accept(EquoriaItems.UMBRALSTONE_CAULDRON.get());
         }
 
         if (event.getTab() == BLOCKS_TAB.get()) {

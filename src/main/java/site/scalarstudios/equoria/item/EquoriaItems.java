@@ -64,6 +64,11 @@ public class EquoriaItems {
         registerStoneSet(EquoriaBlocks.UMBRALSTONE);
     }
 
+    // Cauldrons
+    public static final DeferredItem<BlockItem> COPPER_CAULDRON = ITEMS.registerSimpleBlockItem(EquoriaBlocks.COPPER_CAULDRON);
+    public static final DeferredItem<BlockItem> PURESTONE_CAULDRON = ITEMS.registerSimpleBlockItem(EquoriaBlocks.PURESTONE_CAULDRON);
+    public static final DeferredItem<BlockItem> UMBRALSTONE_CAULDRON = ITEMS.registerSimpleBlockItem(EquoriaBlocks.UMBRALSTONE_CAULDRON);
+
     // Tools
     public static final DeferredItem<WayrootItem> WAYROOT = ITEMS.registerItem("wayroot", WayrootItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 

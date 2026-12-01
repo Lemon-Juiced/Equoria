@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/template_cauldron_full",
+  "textures": {
+    "particle": "equoria:block/purestone_cauldron_side",
+    "top": "equoria:block/purestone_cauldron_top",
+    "bottom": "equoria:block/purestone_cauldron_bottom",
+    "side": "equoria:block/purestone_cauldron_side",
+    "inside": "equoria:block/purestone_cauldron_inner",
+    "content": "minecraft:block/water_still"
+  }
+}

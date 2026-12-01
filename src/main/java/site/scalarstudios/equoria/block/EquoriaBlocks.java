@@ -24,6 +24,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import site.scalarstudios.equoria.Equoria;
+import site.scalarstudios.equoria.block.cauldron.EquoriaCauldronBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicBloomBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicCactusBlock;
@@ -376,6 +377,35 @@ public class EquoriaBlocks {
 
     // Umbralstone (stone darkened with Umbral Petal)
     public static final StoneSet UMBRALSTONE = new StoneSet(BLOCKS, "umbralstone", MapColor.TERRACOTTA_BLUE);
+
+    // Cauldrons (craft cauldron recipes; Purestone and Umbralstone are a higher tier than copper)
+    public static final DeferredBlock<EquoriaCauldronBlock> COPPER_CAULDRON = BLOCKS.registerBlock(
+            "copper_cauldron",
+            properties -> new EquoriaCauldronBlock(1, properties),
+            () -> cauldronProperties().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER)
+    );
+    public static final DeferredBlock<EquoriaCauldronBlock> PURESTONE_CAULDRON = BLOCKS.registerBlock(
+            "purestone_cauldron",
+            properties -> new EquoriaCauldronBlock(2, properties),
+            () -> cauldronProperties().mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASEDRUM)
+    );
+    public static final DeferredBlock<EquoriaCauldronBlock> UMBRALSTONE_CAULDRON = BLOCKS.registerBlock(
+            "umbralstone_cauldron",
+            properties -> new EquoriaCauldronBlock(2, properties),
+            () -> cauldronProperties().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM)
+    );
+
+    /**
+     * Block properties for a cauldron, matching the vanilla cauldron
+     *
+     * @return the properties
+     */
+    private static BlockBehaviour.Properties cauldronProperties() {
+        return BlockBehaviour.Properties.of()
+                .requiresCorrectToolForDrops()
+                .strength(2.0F)
+                .noOcclusion();
+    }
 
     /**
      * Block properties for the blocks of a huge Entropic fungus, matching vanilla mushroom blocks

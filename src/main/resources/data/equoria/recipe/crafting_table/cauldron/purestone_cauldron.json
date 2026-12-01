@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "equoria:purestone_bricks",
+    "C": "equoria:copper_cauldron"
+  },
+  "pattern": [
+    "# #",
+    "#C#",
+    "###"
+  ],
+  "result": {
+    "id": "equoria:purestone_cauldron"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "equoria:umbralstone_bricks",
+    "C": "equoria:copper_cauldron"
+  },
+  "pattern": [
+    "# #",
+    "#C#",
+    "###"
+  ],
+  "result": {
+    "id": "equoria:umbralstone_cauldron"
+  }
+}
