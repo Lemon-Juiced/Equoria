@@ -3,6 +3,9 @@
     "equoria:wardbloom",
     "equoria:mendbloom",
     "equoria:potted_wardbloom",
-    "equoria:potted_mendbloom"
+    "equoria:potted_mendbloom",
+    "equoria:radiant_gem_block",
+    "equoria:radiant_ingot_block",
+    "equoria:sunsprout"
   ]
 }

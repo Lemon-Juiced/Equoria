@@ -51,6 +51,22 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.DUSKPEARL.get());
             event.accept(EquoriaItems.ENTROPIC_GEM.get());
             event.accept(EquoriaItems.ENTROPIC_INGOT.get());
+            event.accept(EquoriaItems.RADIANT_GEM.get());
+            event.accept(EquoriaItems.RADIANT_INGOT.get());
+            event.accept(EquoriaItems.BALANCE_INGOT.get());
+            event.accept(EquoriaItems.BALANCE_UPGRADE_SMITHING_TEMPLATE.get());
+            event.accept(EquoriaItems.BALANCE_SWORD.get());
+            event.accept(EquoriaItems.BALANCE_SPEAR.get());
+            event.accept(EquoriaItems.BALANCE_SHOVEL.get());
+            event.accept(EquoriaItems.BALANCE_PICKAXE.get());
+            event.accept(EquoriaItems.BALANCE_AXE.get());
+            event.accept(EquoriaItems.BALANCE_HOE.get());
+            event.accept(EquoriaItems.BALANCE_HELMET.get());
+            event.accept(EquoriaItems.BALANCE_CHESTPLATE.get());
+            event.accept(EquoriaItems.BALANCE_LEGGINGS.get());
+            event.accept(EquoriaItems.BALANCE_BOOTS.get());
+            event.accept(EquoriaItems.BALANCE_HORSE_ARMOR.get());
+            event.accept(EquoriaItems.BALANCE_NAUTILUS_ARMOR.get());
             event.accept(EquoriaItems.COPPER_CAULDRON.get());
             event.accept(EquoriaItems.PURESTONE_CAULDRON.get());
             event.accept(EquoriaItems.UMBRALSTONE_CAULDRON.get());
@@ -77,6 +93,8 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.ENTROPIC_CORAL_BLOCK.get());
             event.accept(EquoriaItems.ENTROPIC_GEM_BLOCK.get());
             event.accept(EquoriaItems.ENTROPIC_INGOT_BLOCK.get());
+            event.accept(EquoriaItems.RADIANT_GEM_BLOCK.get());
+            event.accept(EquoriaItems.RADIANT_INGOT_BLOCK.get());
             EquoriaBlocks.PURESTONE.all().forEach(event::accept);
             EquoriaBlocks.UMBRALSTONE.all().forEach(event::accept);
             event.accept(EquoriaItems.TWISTED_BRICKS.get());
@@ -92,6 +110,7 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.ENTROPIC_FLOWER.get());
             event.accept(EquoriaItems.WARDBLOOM.get());
             event.accept(EquoriaItems.MENDBLOOM.get());
+            event.accept(EquoriaItems.SUNSPROUT.get());
         }
     }
 

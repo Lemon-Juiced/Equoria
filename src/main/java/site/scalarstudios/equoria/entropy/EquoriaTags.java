@@ -36,6 +36,10 @@ public class EquoriaTags {
     public static final TagKey<Block> CORRUPTS_TO_GEM_BLOCK = block("corrupts_to/entropic_gem_block");
     public static final TagKey<Block> CORRUPTS_TO_INGOT_BLOCK = block("corrupts_to/entropic_ingot_block");
 
+    // What a Sunsprout purifies each kind of block on top of it into, see SunsproutBlock
+    public static final TagKey<Block> PURIFIES_TO_GEM_BLOCK = block("purifies_to/radiant_gem_block");
+    public static final TagKey<Block> PURIFIES_TO_INGOT_BLOCK = block("purifies_to/radiant_ingot_block");
+
     // Tall plants that are corrupted all at once, from the bottom of the stack up, so the upper parts don't break off
     public static final TagKey<Block> CORRUPTS_AS_COLUMN = block("corrupts_as_column");
 

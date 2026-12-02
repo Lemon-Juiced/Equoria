@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:diamond",
+    "S": "equoria:balance_upgrade_smithing_template",
+    "P": "equoria:purestone",
+    "U": "equoria:umbralstone",
+    "R": "equoria:radiant_gem"
+  },
+  "pattern": [
+    "RSR",
+    "P#U",
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "id": "equoria:balance_upgrade_smithing_template"
+  }
+}

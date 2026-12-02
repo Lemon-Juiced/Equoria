@@ -1,0 +1,14 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 2,
+  "ingredients": [
+    "equoria:entropic_ingot",
+    "equoria:entropic_gem",
+    "equoria:radiant_ingot",
+    "equoria:radiant_gem",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "id": "equoria:balance_ingot"
+  }
+}

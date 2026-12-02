@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#equoria:balance_tool_materials",
+  "base": "minecraft:netherite_hoe",
+  "result": {
+    "id": "equoria:balance_hoe"
+  },
+  "template": "equoria:balance_upgrade_smithing_template"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "equoria:block/sunsprout_top",
+    "side": "equoria:block/sunsprout_side",
+    "bottom": "equoria:block/sunsprout_bottom"
+  }
+}

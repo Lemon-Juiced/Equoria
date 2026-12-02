@@ -1,6 +1,8 @@
 {
   "values": [
     "equoria:entropic_gem_block",
-    "equoria:entropic_ingot_block"
+    "equoria:entropic_ingot_block",
+    "equoria:radiant_gem_block",
+    "equoria:radiant_ingot_block"
   ]
 }

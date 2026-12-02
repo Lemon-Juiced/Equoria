@@ -1,0 +1,29 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "equoria:balance"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "equoria:balance"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "equoria:balance"
+      }
+    ],
+    "horse_body": [
+      {
+        "texture": "equoria:balance"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "equoria:balance"
+      }
+    ]
+  }
+}

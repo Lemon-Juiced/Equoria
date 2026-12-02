@@ -1,0 +1,16 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 2,
+  "ingredients": [
+    "minecraft:netherite_upgrade_smithing_template",
+    "equoria:entropic_gem",
+    "equoria:radiant_gem",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:umbral_petal",
+    "equoria:umbral_petal"
+  ],
+  "result": {
+    "id": "equoria:balance_upgrade_smithing_template"
+  }
+}

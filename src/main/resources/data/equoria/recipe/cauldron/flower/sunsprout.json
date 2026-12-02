@@ -1,0 +1,17 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 2,
+  "ingredients": [
+    "equoria:dawnbell",
+    "minecraft:sunflower",
+    "minecraft:moss_block",
+    "minecraft:glowstone",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:pure_petal"
+  ],
+  "result": {
+    "id": "equoria:sunsprout"
+  }
+}

@@ -37,6 +37,7 @@ import site.scalarstudios.equoria.block.entropic.EntropicShrubBlock;
 import site.scalarstudios.equoria.block.entropic.EntropicTendrilsBlock;
 import site.scalarstudios.equoria.block.entropic.RiftWeedBlock;
 import site.scalarstudios.equoria.block.flower.MendbloomBlock;
+import site.scalarstudios.equoria.block.flower.SunsproutBlock;
 import site.scalarstudios.equoria.block.flower.PetalSproutBlock;
 import site.scalarstudios.equoria.block.flower.WardbloomBlock;
 import site.scalarstudios.equoria.block.stone.StoneSet;
@@ -309,6 +310,25 @@ public class EquoriaBlocks {
                     .sound(SoundType.METAL)
                     .lightLevel(state -> 6)
     );
+    public static final DeferredBlock<Block> RADIANT_GEM_BLOCK = BLOCKS.registerSimpleBlock(
+            "radiant_gem_block",
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SNOW)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 6)
+    );
+    public static final DeferredBlock<Block> RADIANT_INGOT_BLOCK = BLOCKS.registerSimpleBlock(
+            "radiant_ingot_block",
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .instrument(NoteBlockInstrument.BELL)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> 6)
+    );
     public static final DeferredBlock<Block> ENTROPIC_INGOT_BLOCK = BLOCKS.registerSimpleBlock(
             "entropic_ingot_block",
             () -> BlockBehaviour.Properties.of()
@@ -354,6 +374,16 @@ public class EquoriaBlocks {
             "mendbloom",
             MendbloomBlock::new,
             () -> flowerProperties().lightLevel(state -> 4)
+    );
+    // A full block flower that purifies Blocks of Diamond and Gold placed on top of it
+    public static final DeferredBlock<SunsproutBlock> SUNSPROUT = BLOCKS.registerBlock(
+            "sunsprout",
+            SunsproutBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(0.5F)
+                    .sound(SoundType.MOSS)
+                    .lightLevel(state -> 7)
     );
 
     // Petal Sprouts (planted from petals, they grow into copies of their flower)

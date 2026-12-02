@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "equoria:radiant_ingot_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "equoria:radiant_ingot"
+  }
+}
