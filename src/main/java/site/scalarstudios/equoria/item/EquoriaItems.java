@@ -14,7 +14,9 @@ import site.scalarstudios.equoria.block.stone.StoneSet;
 import site.scalarstudios.equoria.item.tool.BlinkpetalItem;
 import site.scalarstudios.equoria.item.tool.DawnCenserItem;
 import site.scalarstudios.equoria.item.tool.DuskpearlCharmItem;
+import site.scalarstudios.equoria.item.tool.PetalstepAnkletItem;
 import site.scalarstudios.equoria.item.tool.PetalstrideSashItem;
+import site.scalarstudios.equoria.item.tool.VeilpetalPendantItem;
 import site.scalarstudios.equoria.item.tool.WayrootItem;
 
 public class EquoriaItems {
@@ -86,6 +88,9 @@ public class EquoriaItems {
     public static final DeferredItem<DawnCenserItem> DAWN_CENSER = ITEMS.registerItem("dawn_censer", DawnCenserItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlinkpetalItem> BLINKPETAL = ITEMS.registerItem("blinkpetal", properties -> new BlinkpetalItem(properties, 8.0), () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlinkpetalItem> GREATER_BLINKPETAL = ITEMS.registerItem("greater_blinkpetal", properties -> new BlinkpetalItem(properties, 16.0), () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<PetalstepAnkletItem> PETALSTEP_ANKLET = ITEMS.registerItem("petalstep_anklet", properties -> new PetalstepAnkletItem(properties, false), () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<PetalstepAnkletItem> GREATER_PETALSTEP_ANKLET = ITEMS.registerItem("greater_petalstep_anklet", properties -> new PetalstepAnkletItem(properties, true), () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<VeilpetalPendantItem> VEILPETAL_PENDANT = ITEMS.registerItem("veilpetal_pendant", VeilpetalPendantItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<PetalstrideSashItem> PETALSTRIDE_SASH = ITEMS.registerItem("petalstride_sash", PetalstrideSashItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<WayrootItem> WAYROOT = ITEMS.registerItem("wayroot", WayrootItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 

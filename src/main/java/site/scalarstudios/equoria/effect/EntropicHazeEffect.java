@@ -14,6 +14,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import site.scalarstudios.equoria.compat.curios.CuriosCompat;
 import site.scalarstudios.equoria.entropy.EquoriaTags;
 
 import java.util.List;
@@ -48,7 +49,8 @@ public class EntropicHazeEffect extends MobEffect {
 
     /**
      * Gives the haze to a mob or player standing on or in an Entropic block. Called every tick for every living
-     * entity, but only checks every half second. Creative and spectator players are left alone.
+     * entity, but only checks every half second. Creative and spectator players, and anyone wearing a Veilpetal
+     * Pendant, are left alone.
      *
      * @param entity the mob or player
      */
@@ -56,7 +58,8 @@ public class EntropicHazeEffect extends MobEffect {
         if (entity.tickCount % CHECK_INTERVAL != 0 || entity.isSpectator() || (entity instanceof Player player && player.isCreative())) {
             return;
         }
-        if (entity.getBlockStateOn().is(EquoriaTags.ENTROPIC) || entity.getInBlockState().is(EquoriaTags.ENTROPIC)) {
+        boolean onEntropy = entity.getBlockStateOn().is(EquoriaTags.ENTROPIC) || entity.getInBlockState().is(EquoriaTags.ENTROPIC);
+        if (onEntropy && !CuriosCompat.isHazeProof(entity)) {
             entity.addEffect(new MobEffectInstance(EquoriaEffects.ENTROPIC_HAZE, DURATION, 0, true, true, true));
         }
     }

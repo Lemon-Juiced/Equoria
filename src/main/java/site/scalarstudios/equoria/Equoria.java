@@ -21,6 +21,7 @@ import site.scalarstudios.equoria.entropy.EntropyMemory;
 import site.scalarstudios.equoria.item.EquoriaCreativeTabs;
 import site.scalarstudios.equoria.item.EquoriaItems;
 import site.scalarstudios.equoria.item.component.EquoriaComponents;
+import site.scalarstudios.equoria.network.DoubleJumpPayload;
 import site.scalarstudios.equoria.recipe.EquoriaRecipes;
 
 @Mod(Equoria.MODID)
@@ -29,6 +30,7 @@ public class Equoria {
 
     public Equoria(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(DoubleJumpPayload::register);
 
         // Register Config
         modContainer.registerConfig(ModConfig.Type.SYNCED, EquoriaConfig.SPEC);

@@ -1,10 +1,13 @@
 package site.scalarstudios.equoria.compat.curios;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import site.scalarstudios.equoria.effect.EquoriaEffects;
 import site.scalarstudios.equoria.item.EquoriaItems;
 import site.scalarstudios.equoria.item.tool.DuskpearlCharmItem;
 import site.scalarstudios.equoria.item.tool.PetalstrideSashItem;
@@ -20,8 +23,30 @@ public final class CuriosCompat {
     private CuriosCompat() {}
 
     /**
-     * Lets the Duskpearl Charm be worn in a charm slot, where it pulls items in, and the Petalstride Sash in a belt
-     * slot, where it makes its wearer faster and lets them step up full blocks when they aren't sneaking
+     * Checks whether a mob or player is wearing a Veilpetal Pendant
+     *
+     * @param entity the mob or player
+     * @return true if the Entropic Haze can't reach them
+     */
+    public static boolean isHazeProof(LivingEntity entity) {
+        return isWearing(entity, EquoriaItems.VEILPETAL_PENDANT.get());
+    }
+
+    /**
+     * Checks whether a mob or player has an item in one of their curio slots
+     *
+     * @param entity the mob or player
+     * @param item   the curio
+     * @return true if they're wearing it
+     */
+    public static boolean isWearing(LivingEntity entity, Item item) {
+        return CuriosApi.getCuriosInventory(entity).map(curios -> curios.isEquipped(item)).orElse(false);
+    }
+
+    /**
+     * Lets the Duskpearl Charm be worn in a charm slot, where it pulls items in, the Petalstride Sash in a belt slot,
+     * where it makes its wearer faster and lets them step up full blocks when they aren't sneaking, and the Veilpetal
+     * Pendant in a necklace slot, where it keeps the Entropic Haze away
      */
     public static void register() {
         CuriosApi.registerCurio(EquoriaItems.DUSKPEARL_CHARM.get(), new ICurioItem() {
@@ -29,6 +54,16 @@ public final class CuriosCompat {
             public void curioTick(SlotContext slotContext, ItemStack stack) {
                 if (slotContext.entity() instanceof Player player && player.level() instanceof ServerLevel level) {
                     DuskpearlCharmItem.pullNearby(level, player);
+                }
+            }
+        });
+
+        // The haze is never given to the wearer (see isHazeProof), and any they already had clears as soon as they put it on
+        CuriosApi.registerCurio(EquoriaItems.VEILPETAL_PENDANT.get(), new ICurioItem() {
+            @Override
+            public void curioTick(SlotContext slotContext, ItemStack stack) {
+                if (!slotContext.entity().level().isClientSide()) {
+                    slotContext.entity().removeEffect(EquoriaEffects.ENTROPIC_HAZE);
                 }
             }
         });

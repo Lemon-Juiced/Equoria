@@ -1,0 +1,15 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 1,
+  "ingredients": [
+    "minecraft:feather",
+    "minecraft:feather",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:duskpearl",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "equoria:petalstep_anklet"
+  }
+}

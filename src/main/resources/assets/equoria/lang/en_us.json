@@ -104,6 +104,12 @@
   "item.equoria.blinkpetal": "Blinkpetal",
   "item.equoria.blinkpetal.tooltip": "Right Click to blink up to %s blocks where you look",
   "item.equoria.greater_blinkpetal": "Greater Blinkpetal",
+  "item.equoria.petalstep_anklet": "Petalstep Anklet",
+  "item.equoria.petalstep_anklet.tooltip": "Jump again in midair while worn in a feet slot",
+  "item.equoria.greater_petalstep_anklet": "Greater Petalstep Anklet",
+  "item.equoria.greater_petalstep_anklet.tooltip": "Press jump in midair to dash the way you're moving while worn in a feet slot",
+  "item.equoria.veilpetal_pendant": "Veilpetal Pendant",
+  "item.equoria.veilpetal_pendant.tooltip": "Keeps the Entropic Haze away while worn in a necklace slot",
   "item.equoria.petalstride_sash": "Petalstride Sash",
   "item.equoria.petalstride_sash.tooltip": "Walk faster and step up full blocks while worn in a belt slot, except while sneaking",
 

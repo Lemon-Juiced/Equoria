@@ -1,0 +1,16 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 2,
+  "ingredients": [
+    "equoria:mendbloom",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "equoria:entropic_gem",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "equoria:veilpetal_pendant"
+  }
+}
