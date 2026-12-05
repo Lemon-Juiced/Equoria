@@ -12,9 +12,11 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import site.scalarstudios.equoria.Equoria;
 import site.scalarstudios.equoria.block.EquoriaBlocks;
+import site.scalarstudios.equoria.disguise.Disguise;
 import site.scalarstudios.equoria.item.balance.BalanceMaterials;
 import site.scalarstudios.equoria.item.tool.BlinkpetalItem;
 import site.scalarstudios.equoria.item.tool.DawnCenserItem;
+import site.scalarstudios.equoria.item.tool.DisguiseItem;
 import site.scalarstudios.equoria.item.tool.DuskpearlCharmItem;
 import site.scalarstudios.equoria.item.tool.PetalstepAnkletItem;
 import site.scalarstudios.equoria.item.tool.PetalstrideSashItem;
@@ -63,6 +65,9 @@ public class EquoriaItems {
     public static final DeferredItem<PetalstrideSashItem> PETALSTRIDE_SASH = ITEMS.registerItem("petalstride_sash", PetalstrideSashItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<WayrootItem> WAYROOT = ITEMS.registerItem("wayroot", WayrootItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
+    // Disguises (Used up when used)
+    public static final DeferredItem<DisguiseItem> MIRRORBLOOM = ITEMS.registerItem("mirrorbloom", properties -> new DisguiseItem(properties, Disguise.Kind.SKIN), () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<DisguiseItem> WHISPERLEAF = ITEMS.registerItem("whisperleaf", properties -> new DisguiseItem(properties, Disguise.Kind.NAME), () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
     /**
      * Makes the properties every Balance tool and armor piece shares: it can't burn, like Netherite, and it's epic

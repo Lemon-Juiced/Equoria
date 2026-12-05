@@ -15,12 +15,14 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import site.scalarstudios.equoria.block.EquoriaBlockEntities;
 import site.scalarstudios.equoria.block.EquoriaBlocks;
 import site.scalarstudios.equoria.compat.curios.CuriosCompat;
+import site.scalarstudios.equoria.disguise.Disguise;
 import site.scalarstudios.equoria.effect.EntropicHazeEffect;
 import site.scalarstudios.equoria.effect.EquoriaEffects;
 import site.scalarstudios.equoria.entropy.EntropyMemory;
 import site.scalarstudios.equoria.item.EquoriaCreativeTabs;
 import site.scalarstudios.equoria.item.EquoriaItems;
 import site.scalarstudios.equoria.item.component.EquoriaComponents;
+import site.scalarstudios.equoria.network.DisguisePayload;
 import site.scalarstudios.equoria.network.DoubleJumpPayload;
 import site.scalarstudios.equoria.recipe.EquoriaRecipes;
 
@@ -31,11 +33,12 @@ public class Equoria {
     public Equoria(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(DoubleJumpPayload::register);
+        modEventBus.addListener(DisguisePayload::register);
 
         // Register Config
         modContainer.registerConfig(ModConfig.Type.SYNCED, EquoriaConfig.SPEC);
 
-        // Register Blocks, Block Entities, Items, Data Components and Recipes
+        // Register Blocks, Block Entities, Items, Data Components, Recipes and Disguises
         EquoriaBlocks.register(modEventBus);
         EquoriaBlockEntities.register(modEventBus);
         EquoriaItems.register(modEventBus);
@@ -43,6 +46,7 @@ public class Equoria {
         EquoriaRecipes.register(modEventBus);
         EntropyMemory.register(modEventBus);
         EquoriaEffects.register(modEventBus);
+        Disguise.register(modEventBus);
 
         // Register Creative Tabs
         EquoriaCreativeTabs.register(modEventBus);

@@ -148,5 +148,15 @@
   "item.equoria.wayroot.tooltip.unbound": "Shift + Right Click to take root here",
   "item.equoria.wayroot.tooltip.location": "Rooted at %s, %s, %s",
   "item.equoria.wayroot.tooltip.dimension": "In %s",
-  "item.equoria.wayroot.tooltip.use": "Right Click to return, Shift + Right Click to take root somewhere new"
+  "item.equoria.wayroot.tooltip.use": "Right Click to return, Shift + Right Click to take root somewhere new",
+
+  "item.equoria.mirrorbloom": "Mirrorbloom",
+  "item.equoria.mirrorbloom.tooltip": "Right Click to take on another player's look until you die",
+  "item.equoria.whisperleaf": "Whisperleaf",
+  "item.equoria.whisperleaf.tooltip": "Right Click to go by another name until you die",
+  "disguise.equoria.skin.prompt": "Whose look should you take?",
+  "disguise.equoria.name.prompt": "What name should you go by?",
+  "disguise.equoria.skin": "The Mirrorbloom reflects %s",
+  "disguise.equoria.name": "The Whisperleaf whispers %s",
+  "disguise.equoria.invalid": "That name can't be used"
 }

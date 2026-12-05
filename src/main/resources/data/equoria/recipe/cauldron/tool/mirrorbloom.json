@@ -1,0 +1,13 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 1,
+  "ingredients": [
+    "minecraft:cornflower",
+    "minecraft:glass_pane",
+    "equoria:pure_petal",
+    "equoria:umbral_petal"
+  ],
+  "result": {
+    "id": "equoria:mirrorbloom"
+  }
+}

@@ -45,6 +45,8 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.PETALSTEP_ANKLET.get());
             event.accept(EquoriaItems.GREATER_PETALSTEP_ANKLET.get());
             event.accept(EquoriaItems.VEILPETAL_PENDANT.get());
+            event.accept(EquoriaItems.MIRRORBLOOM.get());
+            event.accept(EquoriaItems.WHISPERLEAF.get());
             event.accept(EquoriaItems.PURE_PETAL.get());
             event.accept(EquoriaItems.UMBRAL_PETAL.get());
             event.accept(EquoriaItems.ENTROPIC_PETAL.get());
