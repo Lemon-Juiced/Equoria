@@ -1,3 +1,5 @@
+![Equoria](src/main/resources/equoria_banner.png)
+
 # Equoria
 ***Magical nature, a corruption you unleash yourself, and the plants that hold it back, for Minecraft 26.3+***
 
