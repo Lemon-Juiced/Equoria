@@ -23,14 +23,14 @@ public class EquoriaCreativeTabs {
     // Blocks (Entropic blocks and stone sets)
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BLOCKS_TAB = CREATIVE_MODE_TABS.register("blocks", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.equoria.blocks"))
-            .icon(() -> new ItemStack(EquoriaItems.ENTROPIC_GRASS_BLOCK.get()))
+            .icon(() -> new ItemStack(EquoriaBlocks.ENTROPIC_GRASS_BLOCK.asItem()))
             .withTabsBefore(ITEMS_TAB.getId())
             .build());
 
     // Flowers
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FLOWERS_TAB = CREATIVE_MODE_TABS.register("flowers", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.equoria.flowers"))
-            .icon(() -> new ItemStack(EquoriaItems.DAWNBELL.get()))
+            .icon(() -> new ItemStack(EquoriaBlocks.DAWNBELL.asItem()))
             .withTabsBefore(BLOCKS_TAB.getId())
             .build());
 
@@ -67,50 +67,50 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.BALANCE_BOOTS.get());
             event.accept(EquoriaItems.BALANCE_HORSE_ARMOR.get());
             event.accept(EquoriaItems.BALANCE_NAUTILUS_ARMOR.get());
-            event.accept(EquoriaItems.COPPER_CAULDRON.get());
-            event.accept(EquoriaItems.PURESTONE_CAULDRON.get());
-            event.accept(EquoriaItems.UMBRALSTONE_CAULDRON.get());
+            event.accept(EquoriaBlocks.COPPER_CAULDRON.asItem());
+            event.accept(EquoriaBlocks.PURESTONE_CAULDRON.asItem());
+            event.accept(EquoriaBlocks.UMBRALSTONE_CAULDRON.asItem());
         }
 
         if (event.getTab() == BLOCKS_TAB.get()) {
-            event.accept(EquoriaItems.ENTROPIC_GRASS_BLOCK.get());
-            event.accept(EquoriaItems.ENTROPIC_DIRT.get());
-            event.accept(EquoriaItems.ENTROPIC_STONE.get());
-            event.accept(EquoriaItems.ENTROPIC_SAND.get());
-            event.accept(EquoriaItems.ENTROPIC_GRAVEL.get());
-            event.accept(EquoriaItems.ENTROPIC_LOG.get());
-            event.accept(EquoriaItems.ENTROPIC_LEAVES.get());
-            event.accept(EquoriaItems.ENTROPIC_SHRUB.get());
-            event.accept(EquoriaItems.ENTROPIC_TENDRILS.get());
-            event.accept(EquoriaItems.TWISTED_OOZE.get());
-            event.accept(EquoriaItems.ENTROPIC_REEDS.get());
-            event.accept(EquoriaItems.ENTROPIC_CACTUS.get());
-            event.accept(EquoriaItems.ENTROPIC_FUNGUS.get());
-            event.accept(EquoriaItems.ENTROPIC_FUNGUS_BLOCK.get());
-            event.accept(EquoriaItems.ENTROPIC_FUNGUS_STEM.get());
-            event.accept(EquoriaItems.RIFT_WEED.get());
-            event.accept(EquoriaItems.ENTROPIC_CORAL.get());
-            event.accept(EquoriaItems.ENTROPIC_CORAL_BLOCK.get());
-            event.accept(EquoriaItems.ENTROPIC_GEM_BLOCK.get());
-            event.accept(EquoriaItems.ENTROPIC_INGOT_BLOCK.get());
-            event.accept(EquoriaItems.RADIANT_GEM_BLOCK.get());
-            event.accept(EquoriaItems.RADIANT_INGOT_BLOCK.get());
+            event.accept(EquoriaBlocks.ENTROPIC_GRASS_BLOCK.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_DIRT.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_STONE.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_SAND.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_GRAVEL.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_LOG.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_LEAVES.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_SHRUB.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_TENDRILS.asItem());
+            event.accept(EquoriaBlocks.TWISTED_OOZE.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_REEDS.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_CACTUS.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_FUNGUS.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_FUNGUS_BLOCK.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_FUNGUS_STEM.asItem());
+            event.accept(EquoriaBlocks.RIFT_WEED.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_CORAL.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_CORAL_BLOCK.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_GEM_BLOCK.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_INGOT_BLOCK.asItem());
+            event.accept(EquoriaBlocks.RADIANT_GEM_BLOCK.asItem());
+            event.accept(EquoriaBlocks.RADIANT_INGOT_BLOCK.asItem());
             EquoriaBlocks.PURESTONE.all().forEach(event::accept);
             EquoriaBlocks.UMBRALSTONE.all().forEach(event::accept);
-            event.accept(EquoriaItems.TWISTED_BRICKS.get());
-            event.accept(EquoriaItems.TWISTED_BRICK_STAIRS.get());
-            event.accept(EquoriaItems.TWISTED_BRICK_SLAB.get());
-            event.accept(EquoriaItems.TWISTED_BRICK_WALL.get());
+            event.accept(EquoriaBlocks.TWISTED_BRICKS.asItem());
+            event.accept(EquoriaBlocks.TWISTED_BRICK_STAIRS.asItem());
+            event.accept(EquoriaBlocks.TWISTED_BRICK_SLAB.asItem());
+            event.accept(EquoriaBlocks.TWISTED_BRICK_WALL.asItem());
         }
 
         if (event.getTab() == FLOWERS_TAB.get()) {
-            event.accept(EquoriaItems.DAWNBELL.get());
-            event.accept(EquoriaItems.DUSKBELL.get());
-            event.accept(EquoriaItems.ENTROPIC_BLOOM.get());
-            event.accept(EquoriaItems.ENTROPIC_FLOWER.get());
-            event.accept(EquoriaItems.WARDBLOOM.get());
-            event.accept(EquoriaItems.MENDBLOOM.get());
-            event.accept(EquoriaItems.SUNSPROUT.get());
+            event.accept(EquoriaBlocks.DAWNBELL.asItem());
+            event.accept(EquoriaBlocks.DUSKBELL.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_BLOOM.asItem());
+            event.accept(EquoriaBlocks.ENTROPIC_FLOWER.asItem());
+            event.accept(EquoriaBlocks.WARDBLOOM.asItem());
+            event.accept(EquoriaBlocks.MENDBLOOM.asItem());
+            event.accept(EquoriaBlocks.SUNSPROUT.asItem());
         }
     }
 

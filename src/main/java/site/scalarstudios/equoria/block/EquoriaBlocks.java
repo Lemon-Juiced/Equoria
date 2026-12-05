@@ -42,8 +42,14 @@ import site.scalarstudios.equoria.block.flower.PetalSproutBlock;
 import site.scalarstudios.equoria.block.flower.WardbloomBlock;
 import site.scalarstudios.equoria.block.stone.StoneSet;
 
+import java.util.function.Function;
+import java.util.function.Supplier;
+
 public class EquoriaBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Equoria.MODID);
+    // The items for these blocks. They're kept here rather than in EquoriaItems so each block and its item are made
+    // together, and so loading this class never has to load EquoriaItems (which uses these blocks) first.
+    public static final DeferredRegister.Items BLOCK_ITEMS = DeferredRegister.createItems(Equoria.MODID);
 
     // Pale Orchid, the color of falling Entropic leaves and Entropic Sand dust
     private static final int PALE_ORCHID = 0xFFA66B9B;
@@ -51,7 +57,7 @@ public class EquoriaBlocks {
     private static final int MUTED_AMETHYST = 0xFF552448;
 
     // Entropic Bloom (a starting point for Entropy)
-    public static final DeferredBlock<EntropicBloomBlock> ENTROPIC_BLOOM = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicBloomBlock> ENTROPIC_BLOOM = registerBlock(
             "entropic_bloom",
             properties -> new EntropicBloomBlock(MobEffects.NAUSEA, 12.0F, properties),
             () -> BlockBehaviour.Properties.of()
@@ -67,7 +73,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Grass Block (grass blocks Entropy has taken over)
-    public static final DeferredBlock<EntropicBlock> ENTROPIC_GRASS_BLOCK = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicBlock> ENTROPIC_GRASS_BLOCK = registerBlock(
             "entropic_grass_block",
             EntropicBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -78,7 +84,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Dirt
-    public static final DeferredBlock<EntropicBlock> ENTROPIC_DIRT = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicBlock> ENTROPIC_DIRT = registerBlock(
             "entropic_dirt",
             EntropicBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -89,7 +95,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Stone (every kind of overworld stone becomes this)
-    public static final DeferredBlock<EntropicBlock> ENTROPIC_STONE = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicBlock> ENTROPIC_STONE = registerBlock(
             "entropic_stone",
             EntropicBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -101,7 +107,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Sand (sand and red sand become this)
-    public static final DeferredBlock<EntropicFallingBlock> ENTROPIC_SAND = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicFallingBlock> ENTROPIC_SAND = registerBlock(
             "entropic_sand",
             properties -> new EntropicFallingBlock(new ColorRGBA(PALE_ORCHID), properties),
             () -> BlockBehaviour.Properties.of()
@@ -113,7 +119,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Gravel
-    public static final DeferredBlock<EntropicFallingBlock> ENTROPIC_GRAVEL = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicFallingBlock> ENTROPIC_GRAVEL = registerBlock(
             "entropic_gravel",
             properties -> new EntropicFallingBlock(new ColorRGBA(MUTED_AMETHYST), properties),
             () -> BlockBehaviour.Properties.of()
@@ -125,7 +131,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Log
-    public static final DeferredBlock<EntropicLogBlock> ENTROPIC_LOG = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicLogBlock> ENTROPIC_LOG = registerBlock(
             "entropic_log",
             EntropicLogBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -138,7 +144,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Leaves
-    public static final DeferredBlock<EntropicLeavesBlock> ENTROPIC_LEAVES = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicLeavesBlock> ENTROPIC_LEAVES = registerBlock(
             "entropic_leaves",
             properties -> new EntropicLeavesBlock(0.02F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, PALE_ORCHID), properties),
             () -> BlockBehaviour.Properties.of()
@@ -155,7 +161,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Shrub (what bushes, saplings and other small plants become)
-    public static final DeferredBlock<EntropicShrubBlock> ENTROPIC_SHRUB = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicShrubBlock> ENTROPIC_SHRUB = registerBlock(
             "entropic_shrub",
             EntropicShrubBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -170,7 +176,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Flower (what flowers become)
-    public static final DeferredBlock<FlowerBlock> ENTROPIC_FLOWER = BLOCKS.registerBlock(
+    public static final DeferredBlock<FlowerBlock> ENTROPIC_FLOWER = registerBlock(
             "entropic_flower",
             properties -> new FlowerBlock(MobEffects.NAUSEA, 7.0F, properties),
             () -> BlockBehaviour.Properties.of()
@@ -185,7 +191,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Tendrils (how Entropy reaches over water and blocks it can't corrupt)
-    public static final DeferredBlock<EntropicTendrilsBlock> ENTROPIC_TENDRILS = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicTendrilsBlock> ENTROPIC_TENDRILS = registerBlock(
             "entropic_tendrils",
             EntropicTendrilsBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -201,7 +207,7 @@ public class EquoriaBlocks {
     );
 
     // Twisted Ooze (what clay becomes)
-    public static final DeferredBlock<EntropicBlock> TWISTED_OOZE = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicBlock> TWISTED_OOZE = registerBlock(
             "twisted_ooze",
             EntropicBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -213,7 +219,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Reeds (what sugar cane becomes)
-    public static final DeferredBlock<EntropicReedsBlock> ENTROPIC_REEDS = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicReedsBlock> ENTROPIC_REEDS = registerBlock(
             "entropic_reeds",
             EntropicReedsBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -225,7 +231,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Cactus (what cactus becomes)
-    public static final DeferredBlock<EntropicCactusBlock> ENTROPIC_CACTUS = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicCactusBlock> ENTROPIC_CACTUS = registerBlock(
             "entropic_cactus",
             EntropicCactusBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -236,7 +242,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Fungus (what small mushrooms become)
-    public static final DeferredBlock<EntropicFungusBlock> ENTROPIC_FUNGUS = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicFungusBlock> ENTROPIC_FUNGUS = registerBlock(
             "entropic_fungus",
             EntropicFungusBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -249,19 +255,19 @@ public class EquoriaBlocks {
     );
 
     // Entropic Fungus Block and Stem (what the blocks of huge mushrooms become)
-    public static final DeferredBlock<EntropicHugeFungusBlock> ENTROPIC_FUNGUS_BLOCK = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicHugeFungusBlock> ENTROPIC_FUNGUS_BLOCK = registerBlock(
             "entropic_fungus_block",
             EntropicHugeFungusBlock::new,
             () -> hugeFungusProperties().mapColor(MapColor.COLOR_LIGHT_BLUE)
     );
-    public static final DeferredBlock<EntropicHugeFungusBlock> ENTROPIC_FUNGUS_STEM = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicHugeFungusBlock> ENTROPIC_FUNGUS_STEM = registerBlock(
             "entropic_fungus_stem",
             EntropicHugeFungusBlock::new,
             () -> hugeFungusProperties().mapColor(MapColor.COLOR_PURPLE)
     );
 
     // Rift Weed (what seagrass and kelp become)
-    public static final DeferredBlock<RiftWeedBlock> RIFT_WEED = BLOCKS.registerBlock(
+    public static final DeferredBlock<RiftWeedBlock> RIFT_WEED = registerBlock(
             "rift_weed",
             RiftWeedBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -275,7 +281,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Coral (what coral plants and fans become)
-    public static final DeferredBlock<BaseCoralPlantBlock> ENTROPIC_CORAL = BLOCKS.registerBlock(
+    public static final DeferredBlock<BaseCoralPlantBlock> ENTROPIC_CORAL = registerBlock(
             "entropic_coral",
             BaseCoralPlantBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -288,7 +294,7 @@ public class EquoriaBlocks {
     );
 
     // Entropic Coral Block (what coral blocks become)
-    public static final DeferredBlock<EntropicBlock> ENTROPIC_CORAL_BLOCK = BLOCKS.registerBlock(
+    public static final DeferredBlock<EntropicBlock> ENTROPIC_CORAL_BLOCK = registerBlock(
             "entropic_coral_block",
             EntropicBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -301,7 +307,7 @@ public class EquoriaBlocks {
     );
 
     // Block of Entropic Gem and Block of Entropic Ingot (what Blocks of Diamond and Gold become; they glow but don't spread)
-    public static final DeferredBlock<Block> ENTROPIC_GEM_BLOCK = BLOCKS.registerSimpleBlock(
+    public static final DeferredBlock<Block> ENTROPIC_GEM_BLOCK = registerSimpleBlock(
             "entropic_gem_block",
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_BLUE)
@@ -310,7 +316,7 @@ public class EquoriaBlocks {
                     .sound(SoundType.METAL)
                     .lightLevel(state -> 6)
     );
-    public static final DeferredBlock<Block> RADIANT_GEM_BLOCK = BLOCKS.registerSimpleBlock(
+    public static final DeferredBlock<Block> RADIANT_GEM_BLOCK = registerSimpleBlock(
             "radiant_gem_block",
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SNOW)
@@ -319,7 +325,7 @@ public class EquoriaBlocks {
                     .sound(SoundType.METAL)
                     .lightLevel(state -> 6)
     );
-    public static final DeferredBlock<Block> RADIANT_INGOT_BLOCK = BLOCKS.registerSimpleBlock(
+    public static final DeferredBlock<Block> RADIANT_INGOT_BLOCK = registerSimpleBlock(
             "radiant_ingot_block",
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GOLD)
@@ -329,7 +335,7 @@ public class EquoriaBlocks {
                     .sound(SoundType.METAL)
                     .lightLevel(state -> 6)
     );
-    public static final DeferredBlock<Block> ENTROPIC_INGOT_BLOCK = BLOCKS.registerSimpleBlock(
+    public static final DeferredBlock<Block> ENTROPIC_INGOT_BLOCK = registerSimpleBlock(
             "entropic_ingot_block",
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)
@@ -341,42 +347,42 @@ public class EquoriaBlocks {
     );
 
     // Twisted Bricks (made from Twisted Ooze)
-    public static final DeferredBlock<Block> TWISTED_BRICKS = BLOCKS.registerSimpleBlock("twisted_bricks", EquoriaBlocks::twistedBrickProperties);
-    public static final DeferredBlock<StairBlock> TWISTED_BRICK_STAIRS = BLOCKS.registerBlock(
+    public static final DeferredBlock<Block> TWISTED_BRICKS = registerSimpleBlock("twisted_bricks", EquoriaBlocks::twistedBrickProperties);
+    public static final DeferredBlock<StairBlock> TWISTED_BRICK_STAIRS = registerBlock(
             "twisted_brick_stairs",
             properties -> new StairBlock(TWISTED_BRICKS.get().defaultBlockState(), properties),
             EquoriaBlocks::twistedBrickProperties
     );
-    public static final DeferredBlock<SlabBlock> TWISTED_BRICK_SLAB = BLOCKS.registerBlock("twisted_brick_slab", SlabBlock::new, EquoriaBlocks::twistedBrickProperties);
-    public static final DeferredBlock<WallBlock> TWISTED_BRICK_WALL = BLOCKS.registerBlock("twisted_brick_wall", WallBlock::new, () -> twistedBrickProperties().forceSolidOn());
+    public static final DeferredBlock<SlabBlock> TWISTED_BRICK_SLAB = registerBlock("twisted_brick_slab", SlabBlock::new, EquoriaBlocks::twistedBrickProperties);
+    public static final DeferredBlock<WallBlock> TWISTED_BRICK_WALL = registerBlock("twisted_brick_wall", WallBlock::new, () -> twistedBrickProperties().forceSolidOn());
 
     // Dawnbell (a white flower, crafted into Pure Petal)
-    public static final DeferredBlock<FlowerBlock> DAWNBELL = BLOCKS.registerBlock(
+    public static final DeferredBlock<FlowerBlock> DAWNBELL = registerBlock(
             "dawnbell",
             properties -> new FlowerBlock(MobEffects.REGENERATION, 8.0F, properties),
             EquoriaBlocks::flowerProperties
     );
 
     // Duskbell (a dark blue flower)
-    public static final DeferredBlock<FlowerBlock> DUSKBELL = BLOCKS.registerBlock(
+    public static final DeferredBlock<FlowerBlock> DUSKBELL = registerBlock(
             "duskbell",
             properties -> new FlowerBlock(MobEffects.NIGHT_VISION, 5.0F, properties),
             EquoriaBlocks::flowerProperties
     );
 
     // Wardbloom (stops Entropy spreading into or within its chunk) and Mendbloom (cures its chunk)
-    public static final DeferredBlock<WardbloomBlock> WARDBLOOM = BLOCKS.registerBlock(
+    public static final DeferredBlock<WardbloomBlock> WARDBLOOM = registerBlock(
             "wardbloom",
             WardbloomBlock::new,
             () -> flowerProperties().lightLevel(state -> 4)
     );
-    public static final DeferredBlock<MendbloomBlock> MENDBLOOM = BLOCKS.registerBlock(
+    public static final DeferredBlock<MendbloomBlock> MENDBLOOM = registerBlock(
             "mendbloom",
             MendbloomBlock::new,
             () -> flowerProperties().lightLevel(state -> 4)
     );
     // A full block flower that purifies Blocks of Diamond and Gold placed on top of it
-    public static final DeferredBlock<SunsproutBlock> SUNSPROUT = BLOCKS.registerBlock(
+    public static final DeferredBlock<SunsproutBlock> SUNSPROUT = registerBlock(
             "sunsprout",
             SunsproutBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -386,7 +392,7 @@ public class EquoriaBlocks {
                     .lightLevel(state -> 7)
     );
 
-    // Petal Sprouts (planted from petals, they grow into copies of their flower)
+    // Petal Sprouts (planted from petals, they grow into copies of their flower, so they have no item of their own)
     public static final DeferredBlock<PetalSproutBlock> DAWNBELL_SPROUT = BLOCKS.registerBlock(
             "dawnbell_sprout",
             properties -> new PetalSproutBlock(DAWNBELL, properties),
@@ -403,7 +409,7 @@ public class EquoriaBlocks {
             () -> sproutProperties().mapColor(MapColor.COLOR_LIGHT_BLUE).lightLevel(state -> 3)
     );
 
-    // Potted Flowers
+    // Potted Flowers (no items, like vanilla's)
     public static final DeferredBlock<FlowerPotBlock> POTTED_ENTROPIC_FLOWER = BLOCKS.registerBlock(
             "potted_entropic_flower",
             properties -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ENTROPIC_FLOWER, properties),
@@ -431,27 +437,65 @@ public class EquoriaBlocks {
     );
 
     // Purestone (stone made pure with Pure Petal)
-    public static final StoneSet PURESTONE = new StoneSet(BLOCKS, "purestone", MapColor.QUARTZ);
+    public static final StoneSet PURESTONE = registerStoneSet(new StoneSet(BLOCKS, "purestone", MapColor.QUARTZ));
 
     // Umbralstone (stone darkened with Umbral Petal)
-    public static final StoneSet UMBRALSTONE = new StoneSet(BLOCKS, "umbralstone", MapColor.TERRACOTTA_BLUE);
+    public static final StoneSet UMBRALSTONE = registerStoneSet(new StoneSet(BLOCKS, "umbralstone", MapColor.TERRACOTTA_BLUE));
 
     // Cauldrons (craft cauldron recipes; Purestone and Umbralstone are a higher tier than copper)
-    public static final DeferredBlock<EquoriaCauldronBlock> COPPER_CAULDRON = BLOCKS.registerBlock(
+    public static final DeferredBlock<EquoriaCauldronBlock> COPPER_CAULDRON = registerBlock(
             "copper_cauldron",
             properties -> new EquoriaCauldronBlock(1, properties),
             () -> cauldronProperties().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER)
     );
-    public static final DeferredBlock<EquoriaCauldronBlock> PURESTONE_CAULDRON = BLOCKS.registerBlock(
+    public static final DeferredBlock<EquoriaCauldronBlock> PURESTONE_CAULDRON = registerBlock(
             "purestone_cauldron",
             properties -> new EquoriaCauldronBlock(2, properties),
             () -> cauldronProperties().mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASEDRUM)
     );
-    public static final DeferredBlock<EquoriaCauldronBlock> UMBRALSTONE_CAULDRON = BLOCKS.registerBlock(
+    public static final DeferredBlock<EquoriaCauldronBlock> UMBRALSTONE_CAULDRON = registerBlock(
             "umbralstone_cauldron",
             properties -> new EquoriaCauldronBlock(2, properties),
             () -> cauldronProperties().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM)
     );
+
+    /**
+     * Registers a block along with a plain item for it
+     *
+     * @param name the block's registry name
+     * @param factory makes the block from its properties
+     * @param properties the block's properties
+     * @return the registered block
+     */
+    private static <B extends Block> DeferredBlock<B> registerBlock(String name, Function<BlockBehaviour.Properties, ? extends B> factory, Supplier<BlockBehaviour.Properties> properties) {
+        DeferredBlock<B> block = BLOCKS.registerBlock(name, factory, properties);
+        BLOCK_ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
+    /**
+     * Registers a plain block along with a plain item for it
+     *
+     * @param name the block's registry name
+     * @param properties the block's properties
+     * @return the registered block
+     */
+    private static DeferredBlock<Block> registerSimpleBlock(String name, Supplier<BlockBehaviour.Properties> properties) {
+        DeferredBlock<Block> block = BLOCKS.registerSimpleBlock(name, properties);
+        BLOCK_ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
+    /**
+     * Registers a plain item for every block in a stone set
+     *
+     * @param set the stone set
+     * @return the stone set
+     */
+    private static StoneSet registerStoneSet(StoneSet set) {
+        set.all().forEach(BLOCK_ITEMS::registerSimpleBlockItem);
+        return set;
+    }
 
     /**
      * Block properties for a cauldron, matching the vanilla cauldron
@@ -536,5 +580,6 @@ public class EquoriaBlocks {
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
+        BLOCK_ITEMS.register(eventBus);
     }
 }

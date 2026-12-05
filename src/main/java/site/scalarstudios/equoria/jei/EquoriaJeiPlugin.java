@@ -41,10 +41,10 @@ public class EquoriaJeiPlugin implements IModPlugin {
         registration.addRecipes(CauldronCategory.TYPE, ClientCauldronRecipes.get().stream().map(RecipeHolder::value).toList());
 
         // How the blocks made by converting a Block of Diamond or Gold are made
-        registration.addItemStackInfo(stacks(EquoriaItems.RADIANT_GEM_BLOCK.get(), EquoriaItems.RADIANT_INGOT_BLOCK.get(),
+        registration.addItemStackInfo(stacks(EquoriaBlocks.RADIANT_GEM_BLOCK.asItem(), EquoriaBlocks.RADIANT_INGOT_BLOCK.asItem(),
                 EquoriaItems.RADIANT_GEM.get(), EquoriaItems.RADIANT_INGOT.get()), Component.translatable("jei.equoria.info.radiant"));
-        registration.addItemStackInfo(new ItemStack(EquoriaItems.SUNSPROUT.get()), Component.translatable("jei.equoria.info.sunsprout"));
-        registration.addItemStackInfo(stacks(EquoriaItems.ENTROPIC_GEM_BLOCK.get(), EquoriaItems.ENTROPIC_INGOT_BLOCK.get(),
+        registration.addItemStackInfo(new ItemStack(EquoriaBlocks.SUNSPROUT.asItem()), Component.translatable("jei.equoria.info.sunsprout"));
+        registration.addItemStackInfo(stacks(EquoriaBlocks.ENTROPIC_GEM_BLOCK.asItem(), EquoriaBlocks.ENTROPIC_INGOT_BLOCK.asItem(),
                 EquoriaItems.ENTROPIC_GEM.get(), EquoriaItems.ENTROPIC_INGOT.get()), Component.translatable("jei.equoria.info.entropic"));
     }
 
