@@ -39,6 +39,7 @@ public class EquoriaCreativeTabs {
             event.accept(EquoriaItems.WAYROOT.get());
             event.accept(EquoriaItems.DUSKPEARL_CHARM.get());
             event.accept(EquoriaItems.DAWN_CENSER.get());
+            event.accept(EquoriaItems.GREATER_DAWN_CENSER.get());
             event.accept(EquoriaItems.BLINKPETAL.get());
             event.accept(EquoriaItems.GREATER_BLINKPETAL.get());
             event.accept(EquoriaItems.PETALSTRIDE_SASH.get());

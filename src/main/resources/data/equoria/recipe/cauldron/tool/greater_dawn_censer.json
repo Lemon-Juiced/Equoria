@@ -1,0 +1,16 @@
+{
+  "type": "equoria:cauldron",
+  "tier": 2,
+  "ingredients": [
+    "equoria:dawn_censer",
+    "equoria:radiant_ingot",
+    "equoria:sunsprout",
+    "equoria:pure_petal",
+    "equoria:pure_petal",
+    "minecraft:bone_block",
+    "minecraft:bone_block"
+  ],
+  "result": {
+    "id": "equoria:greater_dawn_censer"
+  }
+}

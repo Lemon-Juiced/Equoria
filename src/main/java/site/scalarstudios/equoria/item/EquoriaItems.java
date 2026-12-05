@@ -56,7 +56,8 @@ public class EquoriaItems {
 
     // Tools
     public static final DeferredItem<DuskpearlCharmItem> DUSKPEARL_CHARM = ITEMS.registerItem("duskpearl_charm", DuskpearlCharmItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<DawnCenserItem> DAWN_CENSER = ITEMS.registerItem("dawn_censer", DawnCenserItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<DawnCenserItem> DAWN_CENSER = ITEMS.registerItem("dawn_censer", properties -> new DawnCenserItem(properties, 2, 10), () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<DawnCenserItem> GREATER_DAWN_CENSER = ITEMS.registerItem("greater_dawn_censer", properties -> new DawnCenserItem(properties, 4, 2), () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<BlinkpetalItem> BLINKPETAL = ITEMS.registerItem("blinkpetal", properties -> new BlinkpetalItem(properties, 8.0), () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlinkpetalItem> GREATER_BLINKPETAL = ITEMS.registerItem("greater_blinkpetal", properties -> new BlinkpetalItem(properties, 16.0), () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<PetalstepAnkletItem> PETALSTEP_ANKLET = ITEMS.registerItem("petalstep_anklet", properties -> new PetalstepAnkletItem(properties, false), () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));

@@ -127,7 +127,8 @@
   "item.equoria.duskpearl_charm": "Duskpearl Charm",
   "item.equoria.duskpearl_charm.tooltip": "Pulls nearby items to you while worn in a charm slot",
   "item.equoria.dawn_censer": "Dawn Censer",
-  "item.equoria.dawn_censer.tooltip": "Hold Right Click toward plants to make them grow faster",
+  "item.equoria.dawn_censer.tooltip": "Hold Right Click toward plants within %s blocks to make them grow faster",
+  "item.equoria.greater_dawn_censer": "Greater Dawn Censer",
 
   "item.equoria.blinkpetal": "Blinkpetal",
   "item.equoria.blinkpetal.tooltip": "Right Click to blink up to %s blocks where you look",
